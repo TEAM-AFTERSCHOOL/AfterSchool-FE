@@ -8,6 +8,7 @@ pnpm workspace + Turborepo 기반 React + TypeScript 모노레포.
 AFTERSCHOOL-FE/
 ├─ pnpm-workspace.yaml       # 워크스페이스 범위 + 의존성 버전 카탈로그
 ├─ turbo.json                # 태스크 파이프라인 + 캐시 설정
+├─ public/                   # 두 앱이 공유하는 정적 파일 (favicon 등)
 ├─ tsconfig.base.json        # 모든 패키지가 extends 하는 공통 TS 설정
 ├─ apps/
 │  ├─ user/                  # 사용자 앱        (dev: 5180)
@@ -75,3 +76,4 @@ pnpm build --dry=json   # 실행 없이 태스크 그래프만 확인
 - 워크스페이스 내부 패키지는 `"@afterschool/ui": "workspace:*"` 로 참조합니다.
 - `packages/*`는 빌드 산출물 없이 TS 소스를 그대로 export 합니다 (Vite가 트랜스파일).
 - 두 앱이 같은 코드를 쓰게 되면 `packages/`로 옮깁니다.
+- 정적 파일(favicon 등)은 레포 루트 `public/`에 둡니다. 각 앱의 `vite.config.ts`가 `publicDir`을 이 경로로 지정하므로 `/favicon.svg` 처럼 루트 기준으로 참조하면 됩니다. 앱별로 다른 정적 파일이 필요해지면 해당 앱의 `publicDir`만 자기 디렉터리로 되돌리세요.
