@@ -1,0 +1,26 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# 워크스페이스 내부 패키지를 레지스트리보다 우선 사용
+preferWorkspacePackages: true
+
+# 모든 앱/패키지가 공유하는 단일 버전 소스 (사용처: "react": "catalog:")
+catalog:
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  '@types/react': ^19.3.0
+  '@types/react-dom': ^19.3.0
+  '@types/node': ^26.6.6
+  '@vitejs/plugin-react': ^6.3.0
+  '@vitejs/devtools': ^0.8.3
+  '@vitejs/devtools-rolldown': ^0.8.3
+  '@vitejs/devtools-vite': ^0.8.3
+  vite: ^8.4.0
+  typescript: ~6.0.3
+  eslint: ^10.15.0
+  '@eslint/js': ^10.0.1
+  eslint-plugin-react-hooks: ^7.1.1
+  eslint-plugin-react-refresh: ^0.5.8
+  typescript-eslint: ^8.73.0
+  globals: ^17.14.0
