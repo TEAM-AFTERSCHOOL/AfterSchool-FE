@@ -2,7 +2,7 @@
 name: Feature
 about: 새로운 기능 개발 및 기존 기능 개선
 title: '[FEAT] '
-labels: enhancement
+labels: feature
 assignees: ''
 ---
 
