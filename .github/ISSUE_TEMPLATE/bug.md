@@ -6,9 +6,9 @@ labels: bug
 assignees: ''
 ---
 
-## 🐛 버그 설명
+### 🐛 버그 설명
 
 
-## ✅ TODO
+### ✅ TODO
 - [ ] 
 - [ ] 
