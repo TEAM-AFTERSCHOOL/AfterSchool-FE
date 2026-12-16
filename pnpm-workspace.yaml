@@ -24,3 +24,6 @@ catalog:
   eslint-plugin-react-refresh: ^0.5.8
   typescript-eslint: ^8.73.0
   globals: ^17.14.0
+  zustand: ^5.1.0
+  tailwindcss: ^4.3.5
+  '@tailwindcss/vite': ^4.3.5
