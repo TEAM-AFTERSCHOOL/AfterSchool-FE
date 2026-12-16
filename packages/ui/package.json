@@ -5,11 +5,13 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./styles/fonts.css": "./src/styles/fonts.css"
+    "./styles/fonts.css": "./src/styles/fonts.css",
+    "./styles/theme.css": "./src/styles/theme.css"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "gen:theme": "node scripts/gen-theme.mjs"
   },
   "peerDependencies": {
     "react": "catalog:",
