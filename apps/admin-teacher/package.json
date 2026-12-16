@@ -14,7 +14,8 @@
     "@afterschool/api": "workspace:*",
     "@afterschool/ui": "workspace:*",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@afterschool/eslint-config": "workspace:*",
