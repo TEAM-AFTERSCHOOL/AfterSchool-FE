@@ -10,8 +10,7 @@
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
-    "lint": "eslint .",
-    "gen:theme": "node scripts/gen-theme.mjs"
+    "lint": "eslint ."
   },
   "peerDependencies": {
     "react": "catalog:",

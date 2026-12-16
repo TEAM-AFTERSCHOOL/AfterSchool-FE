@@ -1,5 +1,5 @@
-/* 이 파일은 colors.ts 에서 자동 생성됩니다. 직접 고치지 마세요.
-   색 변경: colors.ts 수정 → pnpm --filter @afterschool/ui gen:theme */
+/* colors.ts 와 같은 색을 Tailwind 토큰으로 선언합니다.
+   색을 바꿀 때 colors.ts 와 이 파일을 함께 고쳐주세요. */
 
 @theme {
   /* gray */
