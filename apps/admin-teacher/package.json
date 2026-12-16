@@ -15,10 +15,11 @@
     "@afterschool/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "zustand": "^5.1.0"
+    "zustand": "catalog:"
   },
   "devDependencies": {
     "@afterschool/eslint-config": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
@@ -27,6 +28,7 @@
     "@vitejs/devtools-vite": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "eslint": "catalog:",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"
   }
