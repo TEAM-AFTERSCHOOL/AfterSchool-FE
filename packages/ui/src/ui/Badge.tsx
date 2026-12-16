@@ -13,7 +13,7 @@ export const Badge = ({
 }: BadgeProps) => {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-[20px] py-[8px] text-[14px] font-normal ${backgroundColor} ${fontColor} ${borderColor ? `border ${borderColor}` : ''}`}
+      className={`inline-flex items-center h-[35px] rounded-full px-[20px] py-[8px] text-[14px] font-normal ${backgroundColor} ${fontColor} ${borderColor ? `border ${borderColor}` : ''}`}
     >
       {text}
     </span>
