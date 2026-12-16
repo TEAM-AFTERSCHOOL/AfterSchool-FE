@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@afterschool/api": "workspace:*",
+    "@afterschool/types": "workspace:*",
     "@afterschool/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
