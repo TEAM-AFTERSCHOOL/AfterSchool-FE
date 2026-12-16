@@ -1,7 +1,7 @@
 ---
 name: Fix
 about: 기존 기능 수정 및 동작 개선
-title: '[Fix] '
+title: '[FIX] '
 labels: 'fix'
 assignees: ''
 ---
