@@ -1,1 +1,2 @@
-export { cn } from './utils/cn.ts'
+export * from './styles/colors.ts'
+export { default } from './styles/colors.ts'
