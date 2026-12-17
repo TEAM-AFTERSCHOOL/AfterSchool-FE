@@ -29,7 +29,7 @@ export const Button = ({
       onClick={onClick}
     >
       {icon ? <img src={icon} alt="" className="h-[16px] w-[16px]" /> : null}
-      <p>{text}</p>
+      <span>{text}</span>
     </button>
   )
 }

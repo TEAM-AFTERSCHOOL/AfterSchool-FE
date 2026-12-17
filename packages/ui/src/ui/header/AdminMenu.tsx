@@ -10,6 +10,8 @@ export const AdminMenu = () => {
       {MenuList.map((item) => (
         <button
           key={item}
+          type="button"
+          aria-current={menu === item ? 'page' : undefined}
           className={`px-[24px] cursor-pointer ${menu === item ? 'text-text-strong font-bold' : 'text-text-sub'}`}
           onClick={() => setMenu(item)}
         >
