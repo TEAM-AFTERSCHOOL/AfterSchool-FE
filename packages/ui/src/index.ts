@@ -1,3 +1,7 @@
+export { Chip } from './ui/Chip.tsx'
+export type { ChipProps } from './ui/Chip.tsx'
+export { ChipList } from './ui/ChipList.tsx'
+export type { ChipListProps } from './ui/ChipList.tsx'
 export { Badge } from './ui/Badge.tsx'
 export type { BadgeProps } from './ui/Badge.tsx'
 export { Block } from './ui/Block.tsx'
