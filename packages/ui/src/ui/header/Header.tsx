@@ -20,7 +20,13 @@ export const Header = ({ name, studentNumber, role }: HeaderProps) => {
             {role === 'ADMIN' || role === 'TEACHER' ? ' 선생님' : null}
           </div>
           {/* 로그아웃 api 연동 후 클릭 시 로그아웃 기능 추가하기 */}
-          <Button onClick={() => {}} text="로그아웃" icon="/Logout.svg" />
+          <Button
+            onClick={() => {}}
+            text="로그아웃"
+            icon="/Logout.svg"
+            backgroundColor="bg-button-secondary-bg"
+            fontColor="text-text-strong"
+          />
         </div>
       </div>
     </header>

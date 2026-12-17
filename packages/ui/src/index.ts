@@ -1,3 +1,4 @@
+export { Button } from './ui/Button.tsx'
 export { Chip } from './ui/Chip.tsx'
 export type { ChipProps } from './ui/Chip.tsx'
 export { ChipList } from './ui/ChipList.tsx'

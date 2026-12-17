@@ -1,11 +1,11 @@
 interface ButtonProps {
   onClick: () => void
   text: string
+  backgroundColor: string
+  fontColor: string
   icon?: string
+  borderColor?: string
   bold?: boolean
-  bgColor?: string
-  fontColor?: string
-  border?: string
   width?: number
   height?: number
   fontSize?: number
@@ -14,11 +14,11 @@ interface ButtonProps {
 export const Button = ({
   onClick,
   text,
+  backgroundColor,
+  fontColor,
   icon,
+  borderColor,
   bold = false,
-  bgColor = 'bg-button-secondary-bg',
-  fontColor = 'text-text-strong',
-  border,
   width = 106,
   height = 40,
   fontSize = 14,
@@ -26,7 +26,7 @@ export const Button = ({
   return (
     <button
       type="button"
-      className={`flex cursor-pointer items-center justify-center gap-[8px] rounded-[8px] ${bold ? 'font-bold' : 'font-normal'} ${bgColor} ${fontColor} ${border ? `border ${border}` : ''}`}
+      className={`flex cursor-pointer items-center justify-center gap-[8px] rounded-[8px] ${bold ? 'font-bold' : 'font-normal'} ${backgroundColor} ${fontColor} ${borderColor ? `border ${borderColor}` : ''}`}
       style={{ width, height, fontSize }}
       onClick={onClick}
     >
