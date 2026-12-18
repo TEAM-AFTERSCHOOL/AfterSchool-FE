@@ -1,4 +1,5 @@
 import { Layout } from '@afterschool/ui'
+import { CourseListHeader } from './feature/courseList/ui/CourseListHeader'
 import { MyAfterSchool } from './feature/myAfterSchool/ui/MyAfterSchool'
 
 function App() {
@@ -6,6 +7,10 @@ function App() {
     <Layout header={{ role: 'STUDENT', name: '이태연', studentNumber: 2114 }}>
       <div className="mx-auto w-[80%] py-[24px]">
         <MyAfterSchool />
+
+        <div className="mt-[40px]">
+          <CourseListHeader count={8} />
+        </div>
       </div>
     </Layout>
   )
