@@ -1,0 +1,64 @@
+/* colors.ts 와 같은 색을 Tailwind 토큰으로 선언합니다.
+   색을 바꿀 때 colors.ts 와 이 파일을 함께 고쳐주세요. */
+
+@theme {
+  /* gray */
+  --color-gray-0: #ffffff;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d0d5dd;
+  --color-gray-400: #98a2b3;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-900: #101828;
+
+  /* brand */
+  --color-brand-base: #1e3a8a;
+  --color-brand-hover: #172e6e;
+  --color-brand-pressed: #0f1f4d;
+  --color-brand-soft: #e3eaf9;
+  --color-brand-subtle: #f2f5fc;
+  --color-brand-soft-hover: #c6d4f1;
+  --color-brand-soft-pressed: #9ab1e3;
+
+  /* text */
+  --color-text-strong: #101828;
+  --color-text-body: #344054;
+  --color-text-sub: #667085;
+  --color-text-disabled: #98a2b3;
+  --color-text-on-brand: #ffffff;
+
+  /* surface */
+  --color-surface-page: #ffffff;
+  --color-surface-subtle: #f9fafb;
+  --color-surface-muted: #f2f4f7;
+  --color-surface-hover: #f9fafb;
+  --color-surface-pressed: #f2f4f7;
+
+  /* line */
+  --color-line-default: #e4e7ec;
+  --color-line-input: #667085;
+  --color-line-strong: #98a2b3;
+  --color-line-input-hover: #475467;
+  --color-line-focus: #1e3a8a;
+  --color-line-error: #cf2f40;
+
+  /* status */
+  --color-status-error: #cf2f40;
+  --color-status-error-soft: #fdecee;
+  --color-status-info: #2f6fde;
+  --color-status-info-soft: #e8f0fd;
+  --color-status-success: #17794b;
+  --color-status-success-soft: #e6f4ec;
+
+  /* button */
+  --color-button-primary-bg: #1e3a8a;
+  --color-button-primary-fg: #ffffff;
+  --color-button-secondary-bg: #e3eaf9;
+  --color-button-secondary-fg: #1e3a8a;
+  --color-button-tertiary-bg: #ffffff;
+  --color-button-tertiary-fg: #344054;
+  --color-button-tertiary-stroke: #98a2b3;
+}

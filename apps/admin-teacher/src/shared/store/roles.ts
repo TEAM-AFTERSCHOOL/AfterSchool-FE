@@ -1,9 +1,12 @@
+import type { Role } from '@afterschool/types'
 import { create } from 'zustand'
-import type { RoleType } from '../RoleType'
+
+//role에서 학생 제외한 어드민과 선생님만 저장
+type AdminTeacherRole = Exclude<Role, 'STUDENT'>
 
 interface RoleState {
-  role: RoleType
-  setRole: (role: RoleType) => void
+  role: AdminTeacherRole
+  setRole: (role: AdminTeacherRole) => void
 }
 
 const useRoleStore = create<RoleState>((set) => ({
