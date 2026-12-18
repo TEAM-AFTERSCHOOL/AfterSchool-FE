@@ -1,5 +1,6 @@
 import { Layout } from '@afterschool/ui'
 import { CourseListHeader } from './feature/courseList/ui/CourseListHeader'
+import { CourseTableHeader } from './feature/courseList/ui/CourseTableHeader'
 import { MyAfterSchool } from './feature/myAfterSchool/ui/MyAfterSchool'
 
 function App() {
@@ -10,6 +11,10 @@ function App() {
 
         <div className="mt-[40px]">
           <CourseListHeader count={8} />
+
+          <div className="mt-[16px]">
+            <CourseTableHeader />
+          </div>
         </div>
       </div>
     </Layout>
