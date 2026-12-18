@@ -23,7 +23,7 @@ export const Block = (props: BlockProps) => {
     ) : null
 
   return (
-    <div className="rounded-[16px] bg-surface-page p-[20px]">
+    <div className="rounded-[16px] bg-surface-page p-[20px] flex-1">
       <div className="flex items-center justify-between">
         {label ? <span className="text-[14px] text-text-body">{label}</span> : (title ?? <span />)}
         {badge ? <Badge {...badge} /> : null}
