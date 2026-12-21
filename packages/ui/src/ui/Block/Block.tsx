@@ -15,7 +15,7 @@ export const Block = (props: BlockProps) => {
   return (
     <div className="bg-surface-page rounded-[16px] p-[20px]">
       <div className="flex items-center justify-between">
-        {label ? <span className="text-text-body text-[14px]">{label}</span> : (title ?? <span />)}
+        {label ? <span className="text-text-body text-[16px]">{label}</span> : (title ?? <span />)}
         {badge ? <Badge {...badge} /> : null}
       </div>
 

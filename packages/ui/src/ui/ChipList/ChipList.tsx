@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { Chip } from '../Chip/Chip'
 import type { ChipListProps } from './ChipList.types'
 
-export const ChipList = ({ items, title }: ChipListProps) => {
-  const [selected, setSelected] = useState(items[0])
+export const ChipList = ({ items, title, selected, onChange }: ChipListProps) => {
+  const [internal, setInternal] = useState(items[0])
+  const current = selected ?? internal
 
   return (
     <div className="flex items-center gap-[12px]">
@@ -13,8 +14,11 @@ export const ChipList = ({ items, title }: ChipListProps) => {
           <Chip
             key={item}
             text={item}
-            selected={selected === item}
-            onClick={() => setSelected(item)}
+            selected={current === item}
+            onClick={() => {
+              setInternal(item)
+              onChange?.(item)
+            }}
           />
         ))}
       </div>{' '}
