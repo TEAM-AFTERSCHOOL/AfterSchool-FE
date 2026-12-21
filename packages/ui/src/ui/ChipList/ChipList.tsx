@@ -1,17 +1,13 @@
 import { useState } from 'react'
-import { Chip } from './Chip'
-
-export interface ChipListProps {
-  items: string[]
-  title: string
-}
+import { Chip } from '../Chip/Chip'
+import type { ChipListProps } from './ChipList.types'
 
 export const ChipList = ({ items, title }: ChipListProps) => {
   const [selected, setSelected] = useState(items[0])
 
   return (
-    <div className="flex gap-[12px] items-center">
-      <div className="text-[16px] text-text-body">{title}</div>
+    <div className="flex items-center gap-[12px]">
+      <div className="text-text-body text-[16px]">{title}</div>
       <div className="flex gap-[8px]">
         {items.map((item) => (
           <Chip
