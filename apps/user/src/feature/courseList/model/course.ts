@@ -16,6 +16,8 @@ export interface Course {
   grade: string
   /** 0 이면 무료로 표시합니다. */
   fee: number
+  /** 상세에서 보여주는 교재명입니다. 없으면 '-' 로 둡니다. */
+  textbook: string
   enrolled: number
   capacity: number
   state: ApplyState
