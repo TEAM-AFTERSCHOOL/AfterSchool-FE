@@ -1,5 +1,6 @@
 import { Badge, Button } from '@afterschool/ui'
 import type { PeriodStatus } from '../../../shared/types/PeriodStatus'
+import { applyButtonOf } from '../model/applyButton'
 import type { ApplyState } from '../model/course'
 import { ProgressBar } from './ProgressBar'
 
@@ -8,58 +9,6 @@ const DAY_BADGE: Record<string, { backgroundColor: string; borderColor: string }
   월: { backgroundColor: 'bg-[#FAF3E8]', borderColor: 'border-[#DFA33A]' },
   수: { backgroundColor: 'bg-[#FDF0F2]', borderColor: 'border-[#E78D9D]' },
   '월·수': { backgroundColor: 'bg-[#EEF2FE]', borderColor: 'border-[#7F96D9]' },
-}
-
-type ApplyButton = {
-  text: string
-  backgroundColor: string
-  fontColor: string
-  borderColor?: string
-  bold?: boolean
-}
-
-const APPLY_BUTTON: Record<ApplyState, ApplyButton> = {
-  AVAILABLE: {
-    text: '신청하기',
-    backgroundColor: 'bg-button-primary-bg',
-    fontColor: 'text-button-primary-fg',
-    bold: true,
-  },
-  FULL: {
-    text: '대기 신청',
-    backgroundColor: 'bg-button-secondary-bg',
-    fontColor: 'text-button-secondary-fg',
-    bold: true,
-  },
-  APPLIED: {
-    text: '신청 취소',
-    backgroundColor: 'bg-button-tertiary-bg',
-    fontColor: 'text-text-sub',
-    borderColor: 'border-gray-300',
-    bold: true,
-  },
-  DAY_CONFLICT: {
-    text: '요일 중복',
-    backgroundColor: 'bg-gray-100',
-    fontColor: 'text-text-sub',
-    bold: true,
-  },
-}
-
-// 신청 기간이 아닐 때는 강좌 상태와 상관없이 이 버튼으로 덮습니다.
-const PERIOD_BUTTON: Partial<Record<PeriodStatus, ApplyButton>> = {
-  WAITING: {
-    text: '오픈 예정',
-    backgroundColor: 'bg-button-disabled-bg',
-    fontColor: 'text-button-disabled-fg',
-    bold: true,
-  },
-  CLOSED: {
-    text: '신청 마감',
-    backgroundColor: 'bg-button-disabled-bg',
-    fontColor: 'text-button-disabled-fg',
-    bold: true,
-  },
 }
 
 interface CourseRowProps {
@@ -76,6 +25,8 @@ interface CourseRowProps {
   /** 신청 기간 상태입니다. OPEN 이 아니면 신청 버튼을 덮습니다. */
   period?: PeriodStatus
   onApply: () => void
+  /** 강좌명을 누르면 상세 카드를 엽니다. */
+  onSelect: () => void
 }
 
 export const CourseRow = ({
@@ -90,12 +41,13 @@ export const CourseRow = ({
   striped = false,
   period = 'OPEN',
   onApply,
+  onSelect,
 }: CourseRowProps) => {
   const waiting = period === 'WAITING'
   // 신청 기간 전에는 정원 마감 같은 상태를 아직 보여주지 않습니다.
   const closed = !waiting && state === 'FULL'
   const dayBadge = DAY_BADGE[day] ?? DAY_BADGE['월']
-  const button = PERIOD_BUTTON[period] ?? APPLY_BUTTON[state]
+  const button = applyButtonOf(period, state)
   // 오픈 전에는 아직 아무도 신청하지 않았으므로 0 으로 둡니다. 마감 뒤에는 최종 인원을 그대로 보여줍니다.
   const shownEnrolled = waiting ? 0 : enrolled
 
@@ -105,11 +57,13 @@ export const CourseRow = ({
     >
       <div className="flex w-full items-center gap-[1.7094%]">
         <div className="w-[32.7635%]">
-          <p
-            className={`text-[20px] leading-[140%] font-bold tracking-[-0.2px] ${closed ? 'text-gray-400' : 'text-text-strong'}`}
+          <button
+            type="button"
+            onClick={onSelect}
+            className={`cursor-pointer text-left text-[20px] leading-[140%] font-bold tracking-[-0.2px] hover:underline ${closed ? 'text-gray-400' : 'text-text-strong'}`}
           >
-            {name} {/* 강좌 이름 */}
-          </p>
+            {name} {/* 강좌 이름. 누르면 상세 카드가 열립니다. */}
+          </button>
           <p className="text-text-sub text-[14px] leading-[160%]">{teacher}</p>{' '}
           {/* 강좌 선생님 이름 */}
         </div>
