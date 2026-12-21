@@ -61,4 +61,6 @@
   --color-button-tertiary-bg: #ffffff;
   --color-button-tertiary-fg: #344054;
   --color-button-tertiary-stroke: #98a2b3;
+  --color-button-disabled-bg: #f2f4f7;
+  --color-button-disabled-fg: #98a2b3;
 }

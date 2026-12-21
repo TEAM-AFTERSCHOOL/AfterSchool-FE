@@ -64,6 +64,8 @@ export const colors = {
     'tertiary-bg': '#FFFFFF',
     'tertiary-fg': '#344054',
     'tertiary-stroke': '#98A2B3',
+    'disabled-bg': '#F2F4F7',
+    'disabled-fg': '#98A2B3',
   },
 } as const
 
