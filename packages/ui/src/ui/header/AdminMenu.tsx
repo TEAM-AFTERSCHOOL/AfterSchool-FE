@@ -12,7 +12,7 @@ export const AdminMenu = () => {
           key={item}
           type="button"
           //   aria-current={menu === item ? 'page' : undefined} 추후에 라우터 연결 시 추가
-          className={`px-[24px] cursor-pointer ${menu === item ? 'text-text-strong font-bold' : 'text-text-sub'}`}
+          className={`cursor-pointer px-[24px] ${menu === item ? 'text-text-strong font-bold' : 'text-text-sub'}`}
           onClick={() => setMenu(item)}
         >
           {item}

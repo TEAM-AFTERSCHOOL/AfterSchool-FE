@@ -1,8 +1,4 @@
-export interface ChipProps {
-  text: string
-  selected?: boolean
-  onClick: () => void
-}
+import type { ChipProps } from './Chip.types'
 
 export const Chip = ({ text, selected = false, onClick }: ChipProps) => {
   return (
