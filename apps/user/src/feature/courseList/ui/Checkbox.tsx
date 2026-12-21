@@ -6,7 +6,7 @@ export interface CheckboxProps {
 
 export const Checkbox = ({ label, checked, onChange }: CheckboxProps) => {
   return (
-    <label className="flex cursor-pointer items-center gap-[12px] mx-[12px] my-[8px]">
+    <label className="mx-[12px] my-[8px] flex cursor-pointer items-center gap-[12px]">
       <input
         type="checkbox"
         checked={checked}
@@ -30,7 +30,7 @@ export const Checkbox = ({ label, checked, onChange }: CheckboxProps) => {
           </svg>
         ) : null}
       </span>
-      <span className="text-[16px] leading-[165%] text-text-body">{label}</span>
+      <span className="text-text-body text-[16px] leading-[165%]">{label}</span>
     </label>
   )
 }
