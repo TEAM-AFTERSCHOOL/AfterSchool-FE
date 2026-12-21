@@ -20,8 +20,8 @@ export const StudentRow = ({
       <button
         type="button"
         aria-label={`${name} 선택 해제`}
-        onClick={onRemove}
         {...props}
+        onClick={onRemove}
         className="size-[20px] opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
       >
         {removeIcon}

@@ -15,7 +15,7 @@ export const StudentSearchField = ({
       {...props}
       type="search"
       placeholder={placeholder}
-      className="text-text-body placeholder:text-text-sub min-w-0 flex-1 bg-transparent text-[16px] leading-[165%] outline-none"
+      className="text-text-body placeholder:text-text-sub min-w-0 flex-1 bg-transparent text-[16px] leading-[165%]"
     />
   </label>
 )
