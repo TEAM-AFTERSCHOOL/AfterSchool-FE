@@ -25,6 +25,7 @@ export const Input = ({
   defaultValue,
   onChange,
   disabled,
+  type = 'text',
   className,
   id,
   'aria-describedby': describedBy,
@@ -36,7 +37,7 @@ export const Input = ({
   const [passwordVisible, setPasswordVisible] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const isDisabled = disabled || state === 'disabled'
-  const inputType = passwordToggle && !passwordVisible ? 'password' : 'text'
+  const inputType = passwordToggle ? (passwordVisible ? 'text' : 'password') : type
   const fieldClassName = `w-full rounded-[12px] bg-surface-muted px-[16px] text-[16px] leading-[165%] text-text-body outline-none placeholder:text-text-sub focus:ring-2 focus:ring-line-focus disabled:cursor-not-allowed disabled:text-text-disabled ${leadingIcon ? 'pl-[44px]' : ''} ${className ?? ''}`
   const clear = () => {
     const input = inputRef.current

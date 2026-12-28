@@ -1,3 +1,4 @@
+import { TeacherLoginPage } from './feature/auth/ui/TeacherLoginPage'
 import { Layout } from '@afterschool/ui'
 import { Link, useLocation, useNavigate } from 'react-router'
 import useRoleStore from './shared/store/roles'
@@ -12,6 +13,8 @@ const App = () => {
   const navigate = useNavigate()
   const pathname = useLocation().pathname.replace(/\/$/, '')
   const isCourseEdit = /^\/courses\/[^/]+\/edit$/.test(pathname)
+
+  if (pathname === '/teacher/login') return <TeacherLoginPage />
 
   return (
     <Layout
