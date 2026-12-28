@@ -8,14 +8,14 @@ export const StudentSearchField = ({
   ...props
 }: StudentSearchFieldProps) => (
   <label
-    className={`bg-surface-muted flex h-[48px] w-full items-center gap-[8px] rounded-full px-[16px] ${className ?? ''}`}
+    className={`bg-surface-muted flex h-12 w-full items-center gap-2 rounded-full px-4 ${className ?? ''}`}
   >
-    {searchIcon ? <span className="size-[20px] shrink-0">{searchIcon}</span> : null}
+    {searchIcon ? <span className="size-5 shrink-0">{searchIcon}</span> : null}
     <input
       {...props}
       type="search"
       placeholder={placeholder}
-      className="text-text-body placeholder:text-text-sub min-w-0 flex-1 bg-transparent text-[16px] leading-[165%]"
+      className="text-text-body placeholder:text-text-sub min-w-0 flex-1 bg-transparent text-base leading-[165%]"
     />
   </label>
 )

@@ -10,10 +10,10 @@ export const StudentRow = ({
   ...props
 }: StudentRowProps) => (
   <div
-    className={`text-text-strong group flex h-[58px] items-center justify-between px-[32px] py-[16px] text-[16px] leading-[165%] ${className ?? ''}`}
+    className={`text-text-strong flex h-14.5 items-center justify-between px-8 py-4 text-base leading-[165%] ${className ?? ''}`}
   >
-    <div className="flex items-start gap-[24px]">
-      <span>{studentNumber}</span>
+    <div className="flex items-start gap-6">
+      <span className="min-w-10.5">{studentNumber}</span>
       <span>{name}</span>
     </div>
     {onRemove ? (
@@ -22,7 +22,7 @@ export const StudentRow = ({
         aria-label={`${name} 선택 해제`}
         {...props}
         onClick={onRemove}
-        className="size-[20px] opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+        className="size-5 shrink-0"
       >
         {removeIcon}
       </button>

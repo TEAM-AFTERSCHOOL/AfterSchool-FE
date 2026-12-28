@@ -14,9 +14,9 @@ const variantClassNames: Record<CourseFormButtonVariant, string> = {
 }
 
 const sizeClassNames: Record<CourseFormButtonSize, string> = {
-  l: 'h-[56px] rounded-[12px] px-[28px] text-[18px]',
-  m: 'h-[48px] rounded-[12px] px-[24px] text-[16px]',
-  s: 'h-[40px] rounded-[8px] px-[16px] text-[14px]',
+  l: 'h-14 rounded-xl px-7 text-lg',
+  m: 'h-12 rounded-xl px-6 text-base',
+  s: 'h-10 rounded-lg px-4 text-sm',
 }
 
 /** 강좌 등록·수정 폼에서 사용하는 Figma 기준 액션 버튼입니다. */
@@ -33,15 +33,15 @@ export const CourseFormButton = ({
   <button
     type="button"
     disabled={disabled}
-    className={`disabled:border-line-default disabled:bg-surface-muted disabled:text-text-disabled inline-flex items-center justify-center gap-[8px] leading-[130%] font-bold transition-colors disabled:cursor-not-allowed ${variantClassNames[variant]} ${sizeClassNames[size]} ${className ?? ''}`}
+    className={`disabled:border-line-default disabled:bg-surface-muted disabled:text-text-disabled inline-flex items-center justify-center gap-2 leading-[130%] font-bold transition-colors disabled:cursor-not-allowed ${variantClassNames[variant]} ${sizeClassNames[size]} ${className ?? ''}`}
     {...props}
   >
     {leadingIcon ? (
-      <span className="flex size-[20px] shrink-0 items-center justify-center">{leadingIcon}</span>
+      <span className="flex size-5 shrink-0 items-center justify-center">{leadingIcon}</span>
     ) : null}
     <span>{label}</span>
     {trailingIcon ? (
-      <span className="flex size-[20px] shrink-0 items-center justify-center">{trailingIcon}</span>
+      <span className="flex size-5 shrink-0 items-center justify-center">{trailingIcon}</span>
     ) : null}
   </button>
 )
