@@ -5,7 +5,7 @@ import { CourseRegistrationPage } from './features/course/CourseRegistrationPage
 
 const courseRegistrationPath = '/courses/new'
 
-function App() {
+const App = () => {
   const role = useRoleStore((state) => state.role)
   const pathname = window.location.pathname.replace(/\/$/, '')
   const isCourseEdit = /^\/courses\/[^/]+\/edit$/.test(pathname)

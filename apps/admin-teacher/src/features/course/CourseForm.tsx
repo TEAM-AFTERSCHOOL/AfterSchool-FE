@@ -15,7 +15,17 @@ const students = [
   { studentNumber: '2417', name: '이도윤' },
 ]
 
-export function CourseForm({ mode = 'register' }: { mode?: 'register' | 'edit' }) {
+type CourseFormProps = {
+  mode?: 'register' | 'edit'
+  initialValues?: Parameters<typeof useCourseForm>[0]
+  initialSelected?: Parameters<typeof useCourseForm>[1]
+}
+
+export const CourseForm = ({
+  mode = 'register',
+  initialValues,
+  initialSelected,
+}: CourseFormProps) => {
   const isEditing = mode === 'edit'
   const title = isEditing ? '강좌 수정' : '강좌 등록'
   const {
@@ -28,13 +38,13 @@ export function CourseForm({ mode = 'register' }: { mode?: 'register' | 'edit' }
     showStudents,
     canSubmit,
     reset,
-  } = useCourseForm()
+  } = useCourseForm(initialValues, initialSelected)
 
   const formSpacing = showStudents
     ? 'pb-29'
     : 'min-h-[min(1016px,calc(100svh-64px))] pb-16 lg:pb-38'
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     // 등록·수정 API를 연결하기 전까지 브라우저의 기본 폼 제출을 막는다.
     event.preventDefault()
   }
@@ -141,7 +151,7 @@ type CourseOptionsProps = {
   onSelect: (value: string) => void
 }
 
-function CourseOptions({ label, options, selectedValues, onSelect }: CourseOptionsProps) {
+const CourseOptions = ({ label, options, selectedValues, onSelect }: CourseOptionsProps) => {
   return (
     <fieldset className="min-w-0">
       <legend className="text-text-strong mb-2 leading-[1.3] font-bold">{label}</legend>

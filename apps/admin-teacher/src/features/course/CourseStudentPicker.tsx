@@ -13,12 +13,12 @@ type CourseStudentPickerProps = {
   onChange: (update: (current: CourseStudent[]) => CourseStudent[]) => void
 }
 
-export function CourseStudentPicker({
+export const CourseStudentPicker = ({
   students,
   selected,
   capacityLimit,
   onChange,
-}: CourseStudentPickerProps) {
+}: CourseStudentPickerProps) => {
   const [keyword, setKeyword] = useState('')
   const searchTerm = keyword.trim()
   const isAtCapacity = selected.length >= capacityLimit
@@ -26,7 +26,7 @@ export function CourseStudentPicker({
     ({ studentNumber, name }) => studentNumber.includes(searchTerm) || name.includes(searchTerm),
   )
 
-  function removeStudent(student: CourseStudent) {
+  const removeStudent = (student: CourseStudent) => {
     onChange((current) => current.filter((item) => item !== student))
   }
 

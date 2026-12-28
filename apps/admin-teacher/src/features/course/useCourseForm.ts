@@ -12,9 +12,15 @@ const initialValues = {
   classroom: '',
 }
 
-export function useCourseForm() {
-  const [values, setValues] = useState(initialValues)
-  const [selected, setSelected] = useState<CourseStudent[]>([])
+type CourseFormInitialValues = Partial<typeof initialValues>
+
+export const useCourseForm = (
+  initialFormValues: CourseFormInitialValues = {},
+  initialSelected: CourseStudent[] = [],
+) => {
+  const initialState = { ...initialValues, ...initialFormValues }
+  const [values, setValues] = useState(initialState)
+  const [selected, setSelected] = useState<CourseStudent[]>(initialSelected)
   const { courseName, day, selectedGrades, textbook, capacity, selectionMode, fee } = values
   const capacityLimit = Number(capacity)
   const validCapacity =
@@ -35,12 +41,15 @@ export function useCourseForm() {
   const hasValidStudentCount = selected.length > 0 && selected.length <= capacityLimit
   const canSubmit = detailsComplete && (!isPreselected || hasValidStudentCount)
 
-  function setField(field: Exclude<keyof typeof initialValues, 'selectedGrades'>, value: string) {
+  const setField = (
+    field: Exclude<keyof typeof initialValues, 'selectedGrades'>,
+    value: string,
+  ) => {
     const nextValue = field === 'capacity' ? value.replace(/[^0-9]/g, '') : value
     setValues((current) => ({ ...current, [field]: nextValue }))
   }
 
-  function toggleGrade(grade: string) {
+  const toggleGrade = (grade: string) => {
     setValues((current) => ({
       ...current,
       selectedGrades: current.selectedGrades.includes(grade)
@@ -49,9 +58,9 @@ export function useCourseForm() {
     }))
   }
 
-  function reset() {
-    setValues(initialValues)
-    setSelected([])
+  const reset = () => {
+    setValues(initialState)
+    setSelected(initialSelected)
   }
 
   return {
