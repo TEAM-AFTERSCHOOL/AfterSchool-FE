@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
 
 interface ModalOverlayProps {
   open: boolean
@@ -8,41 +8,67 @@ interface ModalOverlayProps {
   children: ReactNode
 }
 
-/** 모달 공통 껍데기입니다. 어두운 배경, Esc, 바깥 클릭, 뒤 페이지 스크롤 막기를 맡습니다. */
-export const ModalOverlay = ({ open, label, onClose, children }: ModalOverlayProps) => {
-  useEffect(() => {
-    if (!open) return
+const keepTabInside = (event: KeyboardEvent<HTMLDialogElement>) => {
+  if (event.key !== 'Tab') return
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
+  const tabStops = Array.from(
+    event.currentTarget.querySelectorAll<HTMLElement>(
+      'button, a[href], input, select, textarea, [tabindex]',
+    ),
+  ).filter(
+    (element) =>
+      element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length > 0,
+  )
+  const first = tabStops[0]
+  const last = tabStops.at(-1)
+
+  if (!first || !last) {
+    event.preventDefault()
+    return
+  }
+
+  const active = document.activeElement
+  if (event.shiftKey && active === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+export const ModalOverlay = ({ open, label, onClose, children }: ModalOverlayProps) => {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (!open || !dialog) return
 
     const overflow = document.body.style.overflow
+    dialog.showModal()
     document.body.style.overflow = 'hidden'
-    document.addEventListener('keydown', onKeyDown)
 
     return () => {
+      dialog.close()
       document.body.style.overflow = overflow
-      document.removeEventListener('keydown', onKeyDown)
     }
-  }, [open, onClose])
-
-  if (!open) return null
+  }, [open])
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 px-[24px] backdrop-blur-[2px]"
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      aria-label={label}
+      className="fixed inset-0 m-auto max-h-[calc(100%-48px)] max-w-[calc(100%-48px)] overflow-auto bg-transparent backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      onKeyDown={keepTabInside}
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={label}
-        // 카드 안을 눌렀을 때는 닫히지 않게 바깥으로 올라가는 클릭을 막습니다.
-        onClick={(event) => event.stopPropagation()}
-      >
-        {children}
-      </div>
-    </div>
+      {open ? children : null}
+    </dialog>
   )
 }

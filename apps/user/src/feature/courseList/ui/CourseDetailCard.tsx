@@ -1,5 +1,4 @@
-import { useEffect } from 'react'
-import { Badge, Button } from '@afterschool/ui'
+import { Badge, Button, ModalOverlay } from '@afterschool/ui'
 import type { PeriodStatus } from '../../../shared/types/PeriodStatus'
 import { applyButtonOf, DAY_LABEL, type ApplyButton } from '../model/applyButton'
 import type { Course } from '../model/course'
@@ -61,24 +60,6 @@ export const CourseDetailCard = ({
   onApply,
   onClose,
 }: CourseDetailCardProps) => {
-  // 카드가 떠 있는 동안 Esc 로 닫고, 뒤 페이지는 스크롤되지 않게 막습니다.
-  useEffect(() => {
-    if (!course) return
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    document.addEventListener('keydown', onKeyDown)
-
-    return () => {
-      document.body.style.overflow = overflow
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [course, onClose])
-
   if (!course) return null
 
   // 마감 뒤에는 신청할 것도, 내 상태를 보여줄 것도 없어서 닫기만 크게 둡니다.
@@ -93,18 +74,8 @@ export const CourseDetailCard = ({
       : applyButtonOf(period, course.day, course.state, takenDays)
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-[24px] backdrop-blur-[2px]"
-      onClick={onClose}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={course.name}
-        // 카드 안을 눌렀을 때는 닫히지 않게 바깥으로 올라가는 클릭을 막습니다.
-        onClick={(event) => event.stopPropagation()}
-        className="bg-surface-page flex w-[738.5px] flex-col rounded-[16px] px-[48px] py-[32px]"
-      >
+    <ModalOverlay open label={course.name} onClose={onClose}>
+      <div className="bg-surface-page flex w-[738.5px] max-w-[calc(100vw-48px)] flex-col rounded-[16px] px-[48px] py-[32px]">
         <div className="flex items-center justify-between">
           <span className="text-text-body text-[16px] leading-[165%]">
             {DAY_LABEL[course.day] ?? course.day} 강좌
@@ -187,6 +158,6 @@ export const CourseDetailCard = ({
           </div>
         )}
       </div>
-    </div>
+    </ModalOverlay>
   )
 }
