@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { ModalOverlay } from './ModalOverlay'
 import type { ModalProps } from './Modal.types'
 
 const CONFIRM_TONE = {
@@ -16,39 +16,9 @@ export const Modal = ({
   onClose,
   tone = 'danger',
 }: ModalProps) => {
-  // 모달이 떠 있는 동안 Esc 로 닫고, 뒤 페이지는 스크롤되지 않게 막습니다.
-  useEffect(() => {
-    if (!open) return
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    document.addEventListener('keydown', onKeyDown)
-
-    return () => {
-      document.body.style.overflow = overflow
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open, onClose])
-
-  if (!open) return null
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-[24px] backdrop-blur-[2px]"
-      onClick={onClose}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        // 카드 안을 눌렀을 때는 닫히지 않게 바깥으로 올라가는 클릭을 막습니다.
-        onClick={(event) => event.stopPropagation()}
-        className="bg-surface-page flex w-[520px] flex-col items-center gap-[10px] rounded-[16px] p-[24px]"
-      >
+    <ModalOverlay open={open} label={title} onClose={onClose}>
+      <div className="bg-surface-page flex w-[520px] flex-col items-center gap-[10px] rounded-[16px] p-[24px]">
         <button
           type="button"
           aria-label="닫기"
@@ -93,6 +63,6 @@ export const Modal = ({
           </button>
         </div>
       </div>
-    </div>
+    </ModalOverlay>
   )
 }
