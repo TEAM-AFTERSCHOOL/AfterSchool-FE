@@ -11,11 +11,11 @@ export const Checkbox = ({ label, checked, onChange }: CheckboxProps) => {
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="sr-only"
+        className="peer sr-only"
       />
       <span
         aria-hidden
-        className={`flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[4px] border ${checked ? 'border-brand-base bg-brand-base' : 'border-line-strong bg-surface-page'}`}
+        className={`peer-focus-visible:ring-line-focus flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[4px] border peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 ${checked ? 'border-brand-base bg-brand-base' : 'border-line-strong bg-surface-page'}`}
       >
         {checked ? (
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
