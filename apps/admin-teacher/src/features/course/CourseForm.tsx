@@ -92,6 +92,7 @@ export const CourseForm = ({
             value={values.textbook}
             onChange={(event) => setField('textbook', event.target.value)}
             showHelper={false}
+            required
           />
           <Input
             label="최대 정원"
@@ -100,6 +101,7 @@ export const CourseForm = ({
             value={values.capacity}
             onChange={(event) => setField('capacity', event.target.value)}
             showHelper={false}
+            required
           />
           <CourseOptions
             label="선발 여부"

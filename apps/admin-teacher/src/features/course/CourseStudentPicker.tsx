@@ -58,6 +58,7 @@ export const CourseStudentPicker = ({
             value={keyword}
             onChange={(event) => setKeyword(event.target.value)}
             onKeyDown={(event) => {
+              if (event.key === 'Enter') event.preventDefault()
               if (event.key === 'Escape') setKeyword('')
             }}
           />
@@ -65,7 +66,9 @@ export const CourseStudentPicker = ({
             <div className="border-line-default bg-surface-page absolute top-[calc(100%+16px)] left-1/2 z-10 max-h-48 w-[calc(100%+20px)] -translate-x-1/2 overflow-y-auto rounded-xl border px-3 py-2 shadow-[0_20px_32px_-8px_#1018282e]">
               {results.length ? (
                 results.map((student) => {
-                  const isSelected = selected.includes(student)
+                  const isSelected = selected.some(
+                    ({ studentNumber }) => studentNumber === student.studentNumber,
+                  )
                   return (
                     <StudentSearchResult
                       key={student.studentNumber}
