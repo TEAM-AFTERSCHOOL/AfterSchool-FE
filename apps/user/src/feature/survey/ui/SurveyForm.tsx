@@ -1,21 +1,24 @@
-import { useState } from 'react'
 import { canSubmit, type Answer, type Answers, type SurveyQuestion } from '../model/question'
 import { QuestionCard } from './QuestionCard'
 
 interface SurveyFormProps {
   questions: SurveyQuestion[]
+  answers: Answers
+  onAnswer: (id: number, update: (before: Answer | undefined) => Answer) => void
   onCancel: () => void
   onSubmit: (answers: Answers) => void
 }
 
 const BUTTON = 'h-[56px] cursor-pointer rounded-[12px] px-[32px] text-[16px] font-bold'
 
-export const SurveyForm = ({ questions, onCancel, onSubmit }: SurveyFormProps) => {
-  const [answers, setAnswers] = useState<Answers>({})
+export const SurveyForm = ({
+  questions,
+  answers,
+  onAnswer,
+  onCancel,
+  onSubmit,
+}: SurveyFormProps) => {
   const ready = canSubmit(questions, answers)
-
-  const answer = (id: number, update: (before: Answer | undefined) => Answer) =>
-    setAnswers((before) => ({ ...before, [id]: update(before[id]) }))
 
   return (
     <>
@@ -26,7 +29,7 @@ export const SurveyForm = ({ questions, onCancel, onSubmit }: SurveyFormProps) =
             question={question}
             number={index + 1}
             answer={answers[question.id]}
-            onAnswer={(update) => answer(question.id, update)}
+            onAnswer={(update) => onAnswer(question.id, update)}
           />
         ))}
       </div>

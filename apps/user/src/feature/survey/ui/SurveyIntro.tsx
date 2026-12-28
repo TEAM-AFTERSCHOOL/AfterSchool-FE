@@ -1,6 +1,4 @@
-import { Link } from 'react-router'
 import { SEMESTER } from '../../../shared/model/mockStudent'
-import { ROUTES } from '../../../shared/router/routes'
 import { DAY_LABEL } from '../../courseList/model/applyButton'
 import type { Course } from '../../courseList/model/course'
 import { surveyPeriodText, type Survey } from '../model/survey'
@@ -15,15 +13,17 @@ const Pill = ({ text }: { text: string }) => (
 interface SurveyIntroProps {
   course: Course
   survey: Survey
+  onBack: () => void
 }
 
 /** 설문 화면 맨 위, 돌아가는 길과 어떤 강좌의 설문인지 알려주는 카드입니다. */
-export const SurveyIntro = ({ course, survey }: SurveyIntroProps) => (
+export const SurveyIntro = ({ course, survey, onBack }: SurveyIntroProps) => (
   <>
     <div className="mb-[16px] flex items-center justify-between gap-[24px]">
-      <Link
-        to={ROUTES.main}
-        className="text-text-strong hover:text-text-body flex items-center gap-[8px] text-[16px] leading-[165%]"
+      <button
+        type="button"
+        onClick={onBack}
+        className="text-text-strong hover:text-text-body flex cursor-pointer items-center gap-[8px] text-[16px] leading-[165%]"
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
           <path
@@ -35,7 +35,7 @@ export const SurveyIntro = ({ course, survey }: SurveyIntroProps) => (
           />
         </svg>
         <span>메인화면으로 돌아가기</span>
-      </Link>
+      </button>
       <span className="text-text-body text-[16px] leading-[165%]">
         {SEMESTER} 방과후 만족도 조사
       </span>
