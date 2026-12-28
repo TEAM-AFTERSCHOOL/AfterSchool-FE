@@ -10,6 +10,6 @@ export const TextAnswer = ({ value, placeholder, onChange }: TextAnswerProps) =>
     value={value}
     placeholder={placeholder}
     onChange={(event) => onChange(event.target.value)}
-    className="bg-surface-muted text-text-body placeholder:text-text-sub focus:border-brand-base h-[120px] w-full resize-none rounded-[12px] border border-transparent p-[24px] text-[16px] leading-[165%] outline-none"
+    className="bg-surface-muted text-text-strong placeholder:text-text-sub focus-visible:outline-brand-base h-[120px] w-full resize-none rounded-[12px] p-[16px] text-[16px] leading-[165%] focus-visible:outline-2 focus-visible:outline-offset-2"
   />
 )

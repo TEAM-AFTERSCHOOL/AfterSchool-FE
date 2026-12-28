@@ -13,9 +13,12 @@
   "dependencies": {
     "@afterschool/api": "workspace:*",
     "@afterschool/ui": "workspace:*",
+    "@hookform/resolvers": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "react-hook-form": "catalog:",
     "react-router": "catalog:",
+    "zod": "catalog:",
     "zustand": "catalog:"
   },
   "devDependencies": {
