@@ -5,7 +5,7 @@ export type CourseFormButtonSize = 'l' | 'm' | 's'
 
 export interface CourseFormButtonProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
-  'children' | 'type'
+  'children'
 > {
   label?: string
   variant?: CourseFormButtonVariant

@@ -11,15 +11,15 @@ export const StudentSearchResult = ({
 }: StudentSearchResultProps) => (
   <button
     type="button"
-    className={`text-text-strong flex h-[58px] w-full items-center justify-between px-[32px] py-[16px] text-left text-[16px] leading-[165%] ${className ?? ''}`}
+    className={`text-text-strong flex h-14.5 w-full items-center justify-between px-8 py-4 text-left text-base leading-[165%] ${className ?? ''}`}
     {...props}
   >
-    <span className="flex items-start gap-[24px]">
+    <span className="flex items-start gap-6">
       <span>{studentNumber}</span>
       <span>{name}</span>
     </span>
-    <span className="text-text-sub flex items-center gap-[4px]">
-      <span aria-hidden="true" className="text-[20px] leading-[20px]">
+    <span className="text-text-sub flex items-center gap-1">
+      <span aria-hidden="true" className="text-xl leading-5">
         {addIcon}
       </span>
       <span>{addLabel}</span>

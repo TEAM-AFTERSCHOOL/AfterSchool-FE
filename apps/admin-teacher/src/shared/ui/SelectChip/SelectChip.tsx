@@ -12,7 +12,7 @@ export const SelectChip = ({
     type="button"
     aria-pressed={selected}
     style={{ width }}
-    className={`inline-flex h-[34px] items-center justify-center rounded-full px-[16px] py-[4px] text-[16px] leading-[165%] transition-colors ${selected ? 'bg-brand-base text-text-on-brand' : 'bg-surface-muted text-text-body hover:bg-brand-soft'} ${className ?? ''}`}
+    className={`inline-flex h-8.5 items-center justify-center rounded-full px-4 py-1 text-base leading-[165%] transition-colors ${selected ? 'bg-brand-base text-text-on-brand' : 'bg-surface-muted text-text-body hover:bg-brand-soft'} ${className ?? ''}`}
     {...props}
   >
     {children}

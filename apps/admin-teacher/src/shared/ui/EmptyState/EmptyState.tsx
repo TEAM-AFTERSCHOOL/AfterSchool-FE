@@ -4,7 +4,7 @@ import type { EmptyStateProps } from './EmptyState.types'
 export const EmptyState = ({ message, className, ...props }: EmptyStateProps) => (
   <div
     {...props}
-    className={`text-text-disabled flex min-h-[140px] items-center justify-center text-center text-[16px] leading-[165%] ${className ?? ''}`}
+    className={`text-text-disabled flex min-h-35 items-center justify-center text-center text-base leading-[165%] ${className ?? ''}`}
   >
     {message}
   </div>
