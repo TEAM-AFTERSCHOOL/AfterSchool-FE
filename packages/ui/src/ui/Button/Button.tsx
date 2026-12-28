@@ -2,6 +2,8 @@ import type { ButtonProps } from './Button.types'
 
 export const Button = ({
   onClick,
+  type = 'button',
+  disabled = false,
   text,
   backgroundColor,
   fontColor,
@@ -11,11 +13,10 @@ export const Button = ({
   height = 40,
   fontSize = 14,
   radius = 8,
-  disabled = false,
 }: ButtonProps) => {
   return (
     <button
-      type="button"
+      type={type}
       disabled={disabled}
       className={`flex items-center justify-center gap-[8px] px-[16px] leading-[130%] ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${bold ? 'font-bold' : 'font-normal'} ${backgroundColor} ${fontColor} ${borderColor ? `border ${borderColor}` : ''}`}
       style={{ height, fontSize, borderRadius: radius }}

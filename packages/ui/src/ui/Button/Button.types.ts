@@ -1,5 +1,6 @@
 export interface ButtonProps {
-  onClick: () => void
+  onClick?: () => void
+  type?: 'button' | 'submit' | 'reset'
   text: string
   backgroundColor: string
   fontColor: string

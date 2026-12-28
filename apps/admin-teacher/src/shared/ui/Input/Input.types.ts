@@ -1,18 +1,1 @@
-import type { InputHTMLAttributes, ReactNode } from 'react'
-
-export type InputStatus = 'none' | 'info' | 'error' | 'success'
-export type InputState = 'default' | 'disabled'
-
-export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
-  label?: string
-  message?: string
-  status?: InputStatus
-  state?: InputState
-  showLabel?: boolean
-  showHelper?: boolean
-  clearButton?: boolean
-  passwordToggle?: boolean
-  leadingIcon?: ReactNode
-  clearIcon?: ReactNode
-  passwordIcon?: ReactNode
-}
+export type { InputProps, InputState, InputStatus } from '@afterschool/ui'
