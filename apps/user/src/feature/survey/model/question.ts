@@ -33,7 +33,3 @@ export const toggleChoice = (multiple: boolean, picked: number[], index: number)
 
 export const isAnswered = (answer: Answer | undefined) =>
   Array.isArray(answer) ? answer.length > 0 : Boolean(answer?.trim())
-
-/** 필수 문항을 다 채웠을 때만 제출할 수 있습니다. */
-export const canSubmit = (questions: SurveyQuestion[], answers: Answers) =>
-  questions.every((question) => !question.required || isAnswered(answers[question.id]))

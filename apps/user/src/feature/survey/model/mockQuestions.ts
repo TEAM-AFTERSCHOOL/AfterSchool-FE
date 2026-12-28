@@ -27,6 +27,6 @@ export const MOCK_QUESTIONS: SurveyQuestion[] = [
     type: 'TEXT',
     title: '강좌의 전반적인 만족도는 어떠셨나요?',
     required: true,
-    placeholder: '이름을 입력해 주세요',
+    placeholder: '내용을 입력해 주세요',
   },
 ]
