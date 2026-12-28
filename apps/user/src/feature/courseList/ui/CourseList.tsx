@@ -20,7 +20,7 @@ export const CourseList = ({ courses = MOCK_COURSES }: CourseListProps) => {
   // 요일 중복은 거르기 전 전체 목록에서 봐야 해서 filtered 가 아니라 courses 로 셉니다.
   const takenDays = takenDaysOf(courses)
   const { day, grade, availableOnly, setDay, setGrade, setAvailableOnly, filtered } =
-    useCourseFilter(courses, takenDays)
+    useCourseFilter(courses, takenDays, period)
   // 신청 취소를 누른 강좌입니다. null 이면 모달이 닫혀 있습니다.
   const [cancelTarget, setCancelTarget] = useState<Course | null>(null)
   // 강좌명을 눌러 상세를 보고 있는 강좌입니다.
