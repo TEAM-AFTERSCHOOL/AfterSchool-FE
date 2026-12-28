@@ -6,14 +6,9 @@ interface PeriodState {
   setStatus: (status: PeriodStatus) => void
 }
 
-/**
- * 수강 신청 기간 상태입니다. 모든 페이지의 예외 처리가 이 값을 봅니다.
- *
- * API 가 붙으면 상태 대신 신청 시작·종료 시각을 담고 status 는 계산해야 합니다.
- * 지금처럼 상태를 박아두면 신청 시작 시각이 지나도 값이 바뀌지 않습니다.
- */
+// api 연동 시 zustand지우고 tanstack-query로 상태 관리: 수강신청 전, 수강신청 기간, 수강신청 끝(방과후 기간), 설문조사 기간(방과후 끝난 후) -> 모두 서버에서 기간을 받아서 클라쪽에서 가공하여 상태를 설정해야함
 const usePeriodStore = create<PeriodState>((set) => ({
-  status: 'OPEN',
+  status: 'OPEN', //'OPEN' | 'WAITING' | 'CLOSED' | 'SURVEY'
   setStatus: (status) => set({ status }),
 }))
 

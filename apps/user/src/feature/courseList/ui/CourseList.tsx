@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Modal } from '@afterschool/ui'
 import usePeriodStore from '../../../shared/store/period'
 import type { Course } from '../model/course'
+import { takenDaysOf } from '../model/applyButton'
 import { MOCK_COURSES } from '../model/mockCourses'
 import { useCourseFilter } from '../model/useCourseFilter'
 import { CourseDetailCard } from './CourseDetailCard'
@@ -16,8 +17,10 @@ interface CourseListProps {
 export const CourseList = ({ courses = MOCK_COURSES }: CourseListProps) => {
   // 신청 기간이 아니면 인원과 버튼을 오픈 예정 · 신청 마감으로 덮습니다.
   const period = usePeriodStore((state) => state.status)
+  // 요일 중복은 거르기 전 전체 목록에서 봐야 해서 filtered 가 아니라 courses 로 셉니다.
+  const takenDays = takenDaysOf(courses)
   const { day, grade, availableOnly, setDay, setGrade, setAvailableOnly, filtered } =
-    useCourseFilter(courses)
+    useCourseFilter(courses, takenDays)
   // 신청 취소를 누른 강좌입니다. null 이면 모달이 닫혀 있습니다.
   const [cancelTarget, setCancelTarget] = useState<Course | null>(null)
   // 강좌명을 눌러 상세를 보고 있는 강좌입니다.
@@ -59,9 +62,14 @@ export const CourseList = ({ courses = MOCK_COURSES }: CourseListProps) => {
                 state={course.state}
                 striped={index % 2 === 1}
                 period={period}
+                takenDays={takenDays}
                 onApply={() => {
-                  // 신청 기간 중에, 이미 신청한 강좌의 취소 확인만 띄웁니다.
-                  if (period === 'OPEN' && course.state === 'APPLIED') setCancelTarget(course)
+                  // 신청 기간 중에, 이미 신청·대기한 강좌의 취소 확인만 띄웁니다.
+                  if (
+                    period === 'OPEN' &&
+                    (course.state === 'APPLIED' || course.state === 'WAITLISTED')
+                  )
+                    setCancelTarget(course)
                 }}
                 onSelect={() => setDetailTarget(course)}
               />
@@ -73,9 +81,14 @@ export const CourseList = ({ courses = MOCK_COURSES }: CourseListProps) => {
       <CourseDetailCard
         course={detailTarget}
         period={period}
+        takenDays={takenDays}
         onApply={() => {
-          // 상세에서도 신청 취소만 확인 모달로 이어집니다.
-          if (period === 'OPEN' && detailTarget?.state === 'APPLIED') setCancelTarget(detailTarget)
+          // 상세에서도 취소만 확인 모달로 이어집니다.
+          if (
+            period === 'OPEN' &&
+            (detailTarget?.state === 'APPLIED' || detailTarget?.state === 'WAITLISTED')
+          )
+            setCancelTarget(detailTarget)
           setDetailTarget(null)
         }}
         onClose={() => setDetailTarget(null)}
@@ -83,11 +96,15 @@ export const CourseList = ({ courses = MOCK_COURSES }: CourseListProps) => {
 
       <Modal
         open={cancelTarget !== null}
-        title="수강 신청을 취소할까요?"
+        title={
+          cancelTarget?.state === 'WAITLISTED'
+            ? '대기 신청을 취소할까요?'
+            : '수강 신청을 취소할까요?'
+        }
         description={
           '취소하면 신청 내역이 바로 해제되며,\n정원이 마감되면 다시 신청하기 어려울 수 있어요.'
         }
-        confirmText="신청 취소"
+        confirmText={cancelTarget?.state === 'WAITLISTED' ? '대기 취소' : '신청 취소'}
         cancelText="닫기"
         tone="danger"
         // 실제 취소는 아직 붙이지 않았습니다. 지금은 모달만 닫습니다.

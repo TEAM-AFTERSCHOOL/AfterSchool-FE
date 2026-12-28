@@ -1,0 +1,50 @@
+import { Fragment } from 'react'
+
+const VALUES = [1, 2, 3, 4, 5]
+
+/** 양 끝에만 말로 적어줍니다. */
+const EDGE_LABEL: Record<number, string> = {
+  1: '매우 불만족',
+  5: '매우 만족',
+}
+
+interface ScaleAnswerProps {
+  picked?: number
+  onPick: (value: number) => void
+}
+
+/** 1 부터 5 까지 점수를 하나 고르는 칸입니다. */
+export const ScaleAnswer = ({ picked, onPick }: ScaleAnswerProps) => (
+  <div className="flex items-start justify-between" role="radiogroup">
+    {VALUES.map((value, index) => (
+      <Fragment key={value}>
+        {/* 동그라미 사이를 잇는 점선입니다. 동그라미(72px) 한가운데 높이에 둡니다. */}
+        {index > 0 ? (
+          <div className="mt-[36px] h-[1px] flex-1 bg-[repeating-linear-gradient(90deg,#98A2B3_0_6px,transparent_6px_11px)]" />
+        ) : null}
+
+        <div className="flex w-[72px] shrink-0 flex-col items-center gap-[16px]">
+          <button
+            type="button"
+            role="radio"
+            aria-checked={picked === value}
+            onClick={() => onPick(value)}
+            className={`flex h-[72px] w-[72px] cursor-pointer items-center justify-center rounded-full border text-[24px] leading-[140%] font-bold ${
+              picked === value
+                ? 'bg-brand-base border-brand-base text-text-on-brand'
+                : 'bg-surface-page border-line-strong text-text-strong'
+            }`}
+          >
+            {value}
+          </button>
+
+          {EDGE_LABEL[value] ? (
+            <span className="text-text-sub text-[16px] leading-[160%] whitespace-nowrap">
+              {EDGE_LABEL[value]}
+            </span>
+          ) : null}
+        </div>
+      </Fragment>
+    ))}
+  </div>
+)

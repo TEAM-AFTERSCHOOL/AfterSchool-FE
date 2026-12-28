@@ -24,6 +24,8 @@ interface CourseRowProps {
   striped?: boolean
   /** 신청 기간 상태입니다. OPEN 이 아니면 신청 버튼을 덮습니다. */
   period?: PeriodStatus
+  /** 이미 신청·대기한 강좌가 차지한 요일입니다. */
+  takenDays: Set<string>
   onApply: () => void
   /** 강좌명을 누르면 상세 카드를 엽니다. */
   onSelect: () => void
@@ -40,14 +42,16 @@ export const CourseRow = ({
   state,
   striped = false,
   period = 'OPEN',
+  takenDays,
   onApply,
   onSelect,
 }: CourseRowProps) => {
   const waiting = period === 'WAITING'
   // 신청 기간 전에는 정원 마감 같은 상태를 아직 보여주지 않습니다.
-  const closed = !waiting && state === 'FULL'
-  const dayBadge = DAY_BADGE[day] ?? DAY_BADGE['월']
-  const button = applyButtonOf(period, state)
+  // 대기를 건 강좌는 정원이 찬 강좌라서 마감과 똑같이 흐리게 둡니다.
+  const closed = !waiting && (state === 'FULL' || state === 'WAITLISTED')
+  const dayBadge = DAY_BADGE[day]
+  const button = applyButtonOf(period, day, state, takenDays)
   // 오픈 전에는 아직 아무도 신청하지 않았으므로 0 으로 둡니다. 마감 뒤에는 최종 인원을 그대로 보여줍니다.
   const shownEnrolled = waiting ? 0 : enrolled
 
@@ -95,7 +99,9 @@ export const CourseRow = ({
         </div>
 
         <div className="flex w-[22.7920%] items-center gap-[6px] pr-[1.7094%]">
-          <span className="text-text-strong flex w-[80px] justify-center text-[16px] leading-[165%] whitespace-nowrap">
+          <span
+            className={`flex w-[80px] justify-center text-[16px] leading-[165%] whitespace-nowrap ${closed ? 'text-gray-400' : 'text-text-strong'}`}
+          >
             {shownEnrolled}/{capacity} 명 {/* 인원 */}
           </span>
           <ProgressBar value={shownEnrolled} total={capacity} muted={waiting || closed} />
@@ -109,6 +115,7 @@ export const CourseRow = ({
             fontColor={button.fontColor}
             borderColor={button.borderColor}
             bold={button.bold}
+            disabled={button.disabled}
           />
         </div>
       </div>

@@ -1,1 +1,1 @@
-export type PeriodStatus = 'OPEN' | 'WAITING' | 'CLOSED'
+export type PeriodStatus = 'OPEN' | 'WAITING' | 'CLOSED' | 'SURVEY'
