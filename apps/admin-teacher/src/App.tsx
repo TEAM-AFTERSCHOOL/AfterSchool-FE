@@ -1,4 +1,5 @@
 import { Layout } from '@afterschool/ui'
+import { Link, useLocation, useNavigate } from 'react-router'
 import useRoleStore from './shared/store/roles'
 import { CourseEditPage } from './features/course/CourseEditPage'
 import { CourseRegistrationPage } from './features/course/CourseRegistrationPage'
@@ -7,11 +8,12 @@ const courseRegistrationPath = '/courses/new'
 
 const App = () => {
   const role = useRoleStore((state) => state.role)
-  const pathname = window.location.pathname.replace(/\/$/, '')
+  const navigate = useNavigate()
+  const pathname = useLocation().pathname.replace(/\/$/, '')
   const isCourseEdit = /^\/courses\/[^/]+\/edit$/.test(pathname)
 
   return (
-    <Layout header={{ role, name: '이태연' }}>
+    <Layout header={{ role, name: '이태연', onLogoClick: () => navigate('/') }}>
       {pathname === courseRegistrationPath ? (
         <CourseRegistrationPage />
       ) : isCourseEdit ? (
@@ -19,9 +21,9 @@ const App = () => {
       ) : (
         <div>
           <div>페이지 내용</div>
-          <a href={courseRegistrationPath} className="text-brand-base underline">
+          <Link to={courseRegistrationPath} className="text-brand-base underline">
             강좌 등록
-          </a>
+          </Link>
         </div>
       )}
     </Layout>

@@ -64,3 +64,23 @@
   --color-button-disabled-bg: #f2f4f7;
   --color-button-disabled-fg: #98a2b3;
 }
+
+@layer base {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable='true'],
+  [contenteditable=''] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  img,
+  a {
+    -webkit-user-drag: none;
+  }
+}

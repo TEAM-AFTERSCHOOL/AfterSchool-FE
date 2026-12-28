@@ -41,7 +41,7 @@ export const SurveyPage = () => {
   }
 
   return (
-    <Layout header={STUDENT}>
+    <Layout header={{ ...STUDENT, onLogoClick: requestLeave }}>
       {/* 헤더(64px + 아래 선 1px)를 뺀 만큼은 회색으로 채웁니다. */}
       <div className="bg-surface-muted min-h-[calc(100vh-65px)] pb-[64px]">
         <div className="mx-auto w-[80%] max-w-[1200px] pt-[64px]">

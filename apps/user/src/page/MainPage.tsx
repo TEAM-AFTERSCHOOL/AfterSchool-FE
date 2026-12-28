@@ -9,7 +9,7 @@ import useSurveyNoticeStore from '../feature/survey/model/surveyNotice'
 import { PendingSurveys } from '../feature/survey/ui/PendingSurveys'
 import { useNavigate } from 'react-router'
 import { SEMESTER, STUDENT } from '../shared/model/mockStudent'
-import { surveyPath } from '../shared/router/routes'
+import { ROUTES, surveyPath } from '../shared/router/routes'
 import usePeriodStore from '../shared/store/period'
 import { NoticeModal } from '../shared/ui/NoticeModal'
 import type { PeriodStatus } from '../shared/types/PeriodStatus'
@@ -46,7 +46,7 @@ export const MainPage = () => {
             description: '소중한 의견이 다음 개설에 반영되어요.',
           }
     return (
-      <Layout header={STUDENT}>
+      <Layout header={{ ...STUDENT, onLogoClick: () => navigate(ROUTES.main) }}>
         <div className="mx-auto flex w-[80%] flex-col gap-[48px] pb-[64px]">
           {/* 아직 낼 설문이 남았을 때만 알려줍니다. */}
           <NoticeModal
@@ -79,7 +79,7 @@ export const MainPage = () => {
   // 신청이 끝나면 목록 대신 확정된 수강 내역만 보여줍니다.
   if (period === 'CLOSED') {
     return (
-      <Layout header={STUDENT}>
+      <Layout header={{ ...STUDENT, onLogoClick: () => navigate(ROUTES.main) }}>
         <div className="mx-auto flex w-[80%] flex-col gap-[48px] pb-[64px]">
           <PeriodBanner
             semester={SEMESTER}
@@ -95,7 +95,7 @@ export const MainPage = () => {
   }
 
   return (
-    <Layout header={STUDENT}>
+    <Layout header={{ ...STUDENT, onLogoClick: () => navigate(ROUTES.main) }}>
       <div className="mx-auto w-[80%]">
         <div className="flex flex-col gap-[48px]">
           <MyAfterSchool />
