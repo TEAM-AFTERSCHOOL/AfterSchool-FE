@@ -11,7 +11,7 @@ interface ChoiceAnswerProps {
 /** 동그라미(하나만) 와 네모(여러 개) 보기 목록입니다. */
 export const ChoiceAnswer = ({ choices, picked, multiple, onToggle }: ChoiceAnswerProps) => {
   return (
-    <div className="flex flex-col gap-[16px]" role={multiple ? 'group' : 'radiogroup'}>
+    <div className="flex flex-col gap-[12px]" role={multiple ? 'group' : 'radiogroup'}>
       {choices.map((choice, index) => {
         const checked = picked.includes(index)
         return (
@@ -21,37 +21,33 @@ export const ChoiceAnswer = ({ choices, picked, multiple, onToggle }: ChoiceAnsw
             role={multiple ? 'checkbox' : 'radio'}
             aria-checked={checked}
             onClick={() => onToggle(index)}
-            className={`flex min-h-[60px] cursor-pointer items-center gap-[12px] rounded-[8px] border px-[24px] py-[12px] text-left ${
-              checked ? 'border-brand-base bg-brand-soft' : 'border-line-strong bg-surface-page'
+            className={`flex cursor-pointer items-center gap-[12px] rounded-[12px] border px-[24px] py-[18px] text-left ${
+              checked ? 'border-brand-base bg-brand-subtle' : 'border-line-strong bg-surface-page'
             }`}
           >
             <span
-              aria-hidden="true"
               className={`flex h-[24px] w-[24px] shrink-0 items-center justify-center border ${
                 multiple ? 'rounded-[4px]' : 'rounded-full'
-              } ${checked ? 'bg-brand-base border-brand-base' : 'bg-surface-page border-line-input'}`}
+              } ${checked ? 'bg-brand-base border-brand-base' : 'bg-surface-page border-line-strong'}`}
             >
+              {/* 고른 표시는 시안에 없어서 다른 화면과 같은 남색으로 맞췄습니다. */}
               {checked && multiple ? (
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
                   <path
-                    d="M2 8L6 12L14 4"
-                    stroke="currentColor"
-                    className="text-text-on-brand"
+                    d="M3 7.5L5.8 10L11 4"
+                    stroke="#ffffff"
+                    strokeWidth="1.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
               ) : null}
               {checked && !multiple ? (
-                <span className="bg-surface-page h-[12px] w-[12px] rounded-full" />
+                <span className="bg-surface-page h-[8px] w-[8px] rounded-full" />
               ) : null}
             </span>
 
-            <span
-              className={`text-[16px] leading-[140%] ${checked ? 'text-text-strong font-bold' : 'text-text-body'}`}
-            >
-              {choice}
-            </span>
+            <span className="text-text-body text-[16px] leading-[140%]">{choice}</span>
           </button>
         )
       })}

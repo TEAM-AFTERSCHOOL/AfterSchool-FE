@@ -18,15 +18,9 @@ export const ScaleAnswer = ({ picked, onPick }: ScaleAnswerProps) => (
   <div className="flex items-start justify-between" role="radiogroup">
     {VALUES.map((value, index) => (
       <Fragment key={value}>
+        {/* 동그라미 사이를 잇는 점선입니다. 동그라미(72px) 한가운데 높이에 둡니다. */}
         {index > 0 ? (
-          <div
-            aria-hidden="true"
-            className={`mt-[36px] h-[2px] flex-1 -translate-y-1/2 ${
-              picked !== undefined && value <= picked
-                ? 'bg-brand-base'
-                : 'bg-[repeating-linear-gradient(90deg,var(--color-line-strong)_0_6px,transparent_6px_12px)]'
-            }`}
-          />
+          <div className="mt-[36px] h-[1px] flex-1 bg-[repeating-linear-gradient(90deg,#98A2B3_0_6px,transparent_6px_11px)]" />
         ) : null}
 
         <div className="flex w-[72px] shrink-0 flex-col items-center gap-[16px]">
@@ -36,13 +30,9 @@ export const ScaleAnswer = ({ picked, onPick }: ScaleAnswerProps) => (
             aria-checked={picked === value}
             onClick={() => onPick(value)}
             className={`flex h-[72px] w-[72px] cursor-pointer items-center justify-center rounded-full border text-[24px] leading-[140%] font-bold ${
-              picked !== undefined && value <= picked ? 'border-brand-base' : 'border-line-strong'
-            } ${
               picked === value
-                ? 'bg-brand-base text-text-on-brand'
-                : picked !== undefined && value < picked
-                  ? 'bg-brand-soft text-text-strong'
-                  : 'bg-surface-page text-text-strong'
+                ? 'bg-brand-base border-brand-base text-text-on-brand'
+                : 'bg-surface-page border-line-strong text-text-strong'
             }`}
           >
             {value}

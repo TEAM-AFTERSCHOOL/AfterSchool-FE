@@ -1,14 +1,12 @@
-import type { FormEventHandler } from 'react'
-import type { Answer, Answers, SurveyQuestion } from '../model/question'
+import { canSubmit, type Answer, type Answers, type SurveyQuestion } from '../model/question'
 import { QuestionCard } from './QuestionCard'
 
 interface SurveyFormProps {
   questions: SurveyQuestion[]
   answers: Answers
-  canSubmit: boolean
   onAnswer: (id: number, update: (before: Answer | undefined) => Answer) => void
   onCancel: () => void
-  onSubmit: FormEventHandler<HTMLFormElement>
+  onSubmit: (answers: Answers) => void
 }
 
 const BUTTON = 'h-[56px] cursor-pointer rounded-[12px] px-[32px] text-[16px] font-bold'
@@ -16,13 +14,14 @@ const BUTTON = 'h-[56px] cursor-pointer rounded-[12px] px-[32px] text-[16px] fon
 export const SurveyForm = ({
   questions,
   answers,
-  canSubmit,
   onAnswer,
   onCancel,
   onSubmit,
 }: SurveyFormProps) => {
+  const ready = canSubmit(questions, answers)
+
   return (
-    <form onSubmit={onSubmit}>
+    <>
       <div className="mt-[24px] flex flex-col gap-[24px]">
         {questions.map((question, index) => (
           <QuestionCard
@@ -46,10 +45,11 @@ export const SurveyForm = ({
 
         {/* 필수 문항을 다 채우기 전에는 눌리지 않습니다. */}
         <button
-          type="submit"
-          disabled={!canSubmit}
-          className={`text-[18px] ${BUTTON} ${
-            canSubmit
+          type="button"
+          disabled={!ready}
+          onClick={() => onSubmit(answers)}
+          className={`${BUTTON} ${
+            ready
               ? 'bg-button-primary-bg text-button-primary-fg'
               : 'bg-button-disabled-bg text-button-disabled-fg cursor-not-allowed'
           }`}
@@ -57,6 +57,6 @@ export const SurveyForm = ({
           설문 제출하기
         </button>
       </div>
-    </form>
+    </>
   )
 }

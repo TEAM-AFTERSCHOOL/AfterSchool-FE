@@ -15,12 +15,12 @@ interface QuestionCardProps {
 export const QuestionCard = ({ question, number, answer, onAnswer }: QuestionCardProps) => (
   <section className="bg-surface-page flex flex-col gap-[32px] rounded-[16px] p-[48px]">
     <div className="flex items-center justify-between gap-[24px]">
-      <div className="flex items-center gap-[12px]">
-        <span className="bg-brand-base text-text-on-brand flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-[16px] leading-[140%] font-bold">
+      <div className="flex items-center gap-[16px]">
+        <span className="bg-brand-base text-text-on-brand flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-[12px] leading-[140%] font-bold">
           Q{number}
         </span>
         <h2 className="text-text-strong text-[24px] leading-[140%] font-bold tracking-[-0.24px]">
-          {question.required ? <span className="text-text-sub">(필수) </span> : null}
+          {question.required ? '(필수) ' : ''}
           {question.title}
         </h2>
       </div>
