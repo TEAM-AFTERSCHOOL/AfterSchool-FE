@@ -1,18 +1,16 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { MainPage } from './page/MainPage'
 import { SurveyPage } from './page/SurveyPage'
 import { ROUTES } from './shared/router/routes'
 
+const router = createBrowserRouter([
+  { path: ROUTES.main, element: <MainPage /> },
+  { path: ROUTES.survey, element: <SurveyPage /> },
+  { path: '*', element: <Navigate to={ROUTES.main} replace /> },
+])
+
 function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path={ROUTES.main} element={<MainPage />} />
-        <Route path={ROUTES.survey} element={<SurveyPage />} />
-        <Route path="*" element={<Navigate to={ROUTES.main} replace />} />
-      </Routes>
-    </BrowserRouter>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App
