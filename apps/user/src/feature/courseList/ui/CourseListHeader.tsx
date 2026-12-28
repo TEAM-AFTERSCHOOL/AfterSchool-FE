@@ -1,4 +1,5 @@
 import { ChipList } from '@afterschool/ui'
+import { COURSE_DAY_OPTIONS, COURSE_GRADE_OPTIONS } from '../model/courseFilterOptions'
 import { Checkbox } from './Checkbox'
 
 interface CourseListHeaderProps {
@@ -34,15 +35,10 @@ export const CourseListHeader = ({
       </div>
 
       <div className="flex items-center gap-[32px]">
-        <ChipList
-          title="요일"
-          items={['전체', '월', '수', '월·수']}
-          selected={day}
-          onChange={onDayChange}
-        />
+        <ChipList title="요일" items={COURSE_DAY_OPTIONS} selected={day} onChange={onDayChange} />
         <ChipList
           title="학년"
-          items={['전체', '2학년', '1·2 학년']}
+          items={COURSE_GRADE_OPTIONS}
           selected={grade}
           onChange={onGradeChange}
         />
