@@ -65,6 +65,7 @@ export const CourseDetailCard = ({
   // 마감 뒤에는 신청할 것도, 내 상태를 보여줄 것도 없어서 닫기만 크게 둡니다.
   // 설문 기간도 더 신청할 게 없어서 마감과 똑같이 보여줍니다.
   const closed = period === 'CLOSED' || period === 'SURVEY'
+  const shownEnrolled = period === 'WAITING' ? 0 : course.enrolled
   // 오픈 전에는 아직 아무도 신청하지 않았으므로 목록과 똑같이 미신청으로 둡니다.
   const mine = period !== 'WAITING' && (course.state === 'APPLIED' || course.state === 'WAITLISTED')
   const badge = mine ? STATE_BADGE[course.state as 'APPLIED' | 'WAITLISTED'] : STATE_BADGE.NONE
@@ -100,7 +101,7 @@ export const CourseDetailCard = ({
             <DetailField label="강사명" value={course.teacher} />
             <DetailField
               label="현재인원 / 최대인원"
-              value={`${course.enrolled} / ${course.capacity}명`}
+              value={`${shownEnrolled} / ${course.capacity}명`}
             />
           </div>
           <div className="flex gap-[24px]">
