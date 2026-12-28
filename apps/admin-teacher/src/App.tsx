@@ -1,10 +1,52 @@
+import { getAuthPath, getAuthRoute } from './feature/auth/model/authRoutes'
+import type { AuthPage } from './feature/auth/model/authRoutes'
+import { AdminLoginPage } from './feature/auth/ui/AdminLoginPage'
+import { AdminPasswordResetFlow } from './feature/auth/ui/AdminPasswordResetFlow'
+import { AdminSignUpFlow } from './feature/auth/ui/AdminSignUpFlow'
+import { PasswordResetFlow } from './feature/auth/ui/PasswordResetFlow'
 import { TeacherLoginPage } from './feature/auth/ui/TeacherLoginPage'
+import { TeacherSignUpFlow } from './feature/auth/ui/TeacherSignUpFlow'
+
 import { Layout } from '@afterschool/ui'
 import { Link, useLocation, useNavigate } from 'react-router'
 import useRoleStore from './shared/store/roles'
 import { CourseEditPage } from './features/course/CourseEditPage'
 import { CourseRegistrationPage } from './features/course/CourseRegistrationPage'
 import { AdminHeaderDropDown } from './shared/ui/AdminHeaderDropDown'
+
+const AuthScreen = ({ pathname }: { pathname: string }) => {
+  const route = getAuthRoute(pathname)
+  const navigateTo = useNavigate()
+  const navigate = (page: AuthPage) => navigateTo(getAuthPath({ role: route.role, page }))
+
+  const onLogin = () => navigate('login')
+  const isAdmin = route.role === 'admin'
+
+  if (route.page === 'signup') {
+    return isAdmin ? <AdminSignUpFlow onLogin={onLogin} /> : <TeacherSignUpFlow onLogin={onLogin} />
+  }
+
+  if (route.page === 'password-reset') {
+    return isAdmin ? (
+      <AdminPasswordResetFlow onLogin={onLogin} />
+    ) : (
+      <PasswordResetFlow onLogin={onLogin} />
+    )
+  }
+
+  const LoginPage = isAdmin ? AdminLoginPage : TeacherLoginPage
+
+  if (/^\/(teacher|admin)\/(login|signup|password-reset)$/.test(pathname)) {
+    return <AuthScreen pathname={pathname} />
+  }
+
+  return (
+    <LoginPage
+      onSignUp={() => navigate('signup')}
+      onResetPassword={() => navigate('password-reset')}
+    />
+  )
+}
 
 const courseRegistrationPath = '/courses/new'
 
@@ -14,7 +56,9 @@ const App = () => {
   const pathname = useLocation().pathname.replace(/\/$/, '')
   const isCourseEdit = /^\/courses\/[^/]+\/edit$/.test(pathname)
 
-  if (pathname === '/teacher/login') return <TeacherLoginPage />
+  if (/^\/(teacher|admin)\/(login|signup|password-reset)$/.test(pathname)) {
+    return <AuthScreen pathname={pathname} />
+  }
 
   return (
     <Layout

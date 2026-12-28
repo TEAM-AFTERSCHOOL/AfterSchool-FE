@@ -4,4 +4,5 @@ export interface AuthCardProps {
   title: ReactNode
   description?: string
   children: ReactNode
+  onBack?: () => void
 }

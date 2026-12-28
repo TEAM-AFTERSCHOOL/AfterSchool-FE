@@ -16,4 +16,5 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   leadingIcon?: ReactNode
   clearIcon?: ReactNode
   passwordIcon?: ReactNode
+  action?: ReactNode
 }
