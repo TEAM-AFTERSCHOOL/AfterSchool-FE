@@ -36,10 +36,6 @@ const AuthScreen = ({ pathname }: { pathname: string }) => {
 
   const LoginPage = isAdmin ? AdminLoginPage : TeacherLoginPage
 
-  if (/^\/(teacher|admin)\/(login|signup|password-reset)$/.test(pathname)) {
-    return <AuthScreen pathname={pathname} />
-  }
-
   return (
     <LoginPage
       onSignUp={() => navigate('signup')}
