@@ -1,17 +1,11 @@
-export type AuthRole = 'teacher' | 'admin'
+import type { AdminTeacherRole } from '../../../shared/store/roles'
+
 export type AuthPage = 'login' | 'signup' | 'password-reset'
 
-export interface AuthRoute {
-  role: AuthRole
-  page: AuthPage
+export const getAuthPage = (pathname: string): AuthPage | undefined => {
+  const [, prefix, page, extra] = pathname.split('/')
+  if (extra !== undefined || (prefix !== 'teacher' && prefix !== 'admin')) return
+  if (page === 'login' || page === 'signup' || page === 'password-reset') return page
 }
 
-export const getAuthRoute = (pathname: string): AuthRoute => {
-  const [roleSegment, pageSegment] = pathname.split('/').filter(Boolean)
-  const role = roleSegment === 'admin' ? 'admin' : 'teacher'
-  const page = pageSegment === 'signup' || pageSegment === 'password-reset' ? pageSegment : 'login'
-
-  return { role, page }
-}
-
-export const getAuthPath = ({ role, page }: AuthRoute) => `/${role}/${page}`
+export const getAuthPath = (role: AdminTeacherRole, page: AuthPage) => `/${role.toLowerCase()}/${page}`

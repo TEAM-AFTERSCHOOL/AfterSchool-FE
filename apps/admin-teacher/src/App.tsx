@@ -1,32 +1,31 @@
-import { getAuthPath, getAuthRoute } from './feature/auth/model/authRoutes'
+import { getAuthPath, getAuthPage } from './feature/auth/model/authRoutes'
 import type { AuthPage } from './feature/auth/model/authRoutes'
 import { AdminLoginPage } from './feature/auth/ui/AdminLoginPage'
 import { AdminPasswordResetFlow } from './feature/auth/ui/AdminPasswordResetFlow'
-import { AdminSignUpFlow } from './feature/auth/ui/AdminSignUpFlow'
+import { StaffSignUpFlow } from './feature/auth/ui/StaffSignUpFlow'
 import { PasswordResetFlow } from './feature/auth/ui/PasswordResetFlow'
 import { TeacherLoginPage } from './feature/auth/ui/TeacherLoginPage'
-import { TeacherSignUpFlow } from './feature/auth/ui/TeacherSignUpFlow'
 
 import { Layout } from '@afterschool/ui'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import useRoleStore from './shared/store/roles'
 import { CourseEditPage } from './features/course/CourseEditPage'
 import { CourseRegistrationPage } from './features/course/CourseRegistrationPage'
 import { AdminHeaderDropDown } from './shared/ui/AdminHeaderDropDown'
 
-const AuthScreen = ({ pathname }: { pathname: string }) => {
-  const route = getAuthRoute(pathname)
+const AuthScreen = ({ page }: { page: AuthPage }) => {
+  const role = useRoleStore((state) => state.role)
   const navigateTo = useNavigate()
-  const navigate = (page: AuthPage) => navigateTo(getAuthPath({ role: route.role, page }))
+  const navigate = (nextPage: AuthPage) => navigateTo(getAuthPath(role, nextPage))
 
   const onLogin = () => navigate('login')
-  const isAdmin = route.role === 'admin'
+  const isAdmin = role === 'ADMIN'
 
-  if (route.page === 'signup') {
-    return isAdmin ? <AdminSignUpFlow onLogin={onLogin} /> : <TeacherSignUpFlow onLogin={onLogin} />
+  if (page === 'signup') {
+    return <StaffSignUpFlow onLogin={onLogin} />
   }
 
-  if (route.page === 'password-reset') {
+  if (page === 'password-reset') {
     return isAdmin ? (
       <AdminPasswordResetFlow onLogin={onLogin} />
     ) : (
@@ -52,8 +51,11 @@ const App = () => {
   const pathname = useLocation().pathname.replace(/\/$/, '')
   const isCourseEdit = /^\/courses\/[^/]+\/edit$/.test(pathname)
 
-  if (/^\/(teacher|admin)\/(login|signup|password-reset)$/.test(pathname)) {
-    return <AuthScreen pathname={pathname} />
+  const page = getAuthPage(pathname)
+  if (page) {
+    const path = getAuthPath(role, page)
+    if (pathname !== path) return <Navigate to={path} replace />
+    return <AuthScreen key={role} page={page} />
   }
 
   return (
