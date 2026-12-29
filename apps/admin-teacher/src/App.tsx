@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import useRoleStore from './shared/store/roles'
 import { CourseEditPage } from './features/course/CourseEditPage'
 import { CourseRegistrationPage } from './features/course/CourseRegistrationPage'
+import { AdminHeaderDropDown } from './shared/ui/AdminHeaderDropDown'
 
 const courseRegistrationPath = '/courses/new'
 
@@ -13,7 +14,14 @@ const App = () => {
   const isCourseEdit = /^\/courses\/[^/]+\/edit$/.test(pathname)
 
   return (
-    <Layout header={{ role, name: '이태연', onLogoClick: () => navigate('/') }}>
+    <Layout
+      header={{
+        role,
+        name: '이태연',
+        onLogoClick: () => navigate('/'),
+        adminDropdown: <AdminHeaderDropDown />,
+      }}
+    >
       {pathname === courseRegistrationPath ? (
         <CourseRegistrationPage />
       ) : isCourseEdit ? (
