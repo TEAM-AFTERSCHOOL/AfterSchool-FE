@@ -1,5 +1,5 @@
-import { getAuthPath, getAuthPage } from './feature/auth/model/authRoutes'
-import type { AuthPage } from './feature/auth/model/authRoutes'
+import { getAuthPath, getAuthRoute } from './feature/auth/model/authRoutes'
+import type { AuthPage, AuthRoute } from './feature/auth/model/authRoutes'
 import { AdminLoginPage } from './feature/auth/ui/AdminLoginPage'
 import { AdminPasswordResetFlow } from './feature/auth/ui/AdminPasswordResetFlow'
 import { StaffSignUpFlow } from './feature/auth/ui/StaffSignUpFlow'
@@ -7,14 +7,13 @@ import { PasswordResetFlow } from './feature/auth/ui/PasswordResetFlow'
 import { TeacherLoginPage } from './feature/auth/ui/TeacherLoginPage'
 
 import { Layout } from '@afterschool/ui'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import useRoleStore from './shared/store/roles'
 import { CourseEditPage } from './features/course/CourseEditPage'
 import { CourseRegistrationPage } from './features/course/CourseRegistrationPage'
 import { AdminHeaderDropDown } from './shared/ui/AdminHeaderDropDown'
 
-const AuthScreen = ({ page }: { page: AuthPage }) => {
-  const role = useRoleStore((state) => state.role)
+const AuthScreen = ({ page, role }: AuthRoute) => {
   const navigateTo = useNavigate()
   const navigate = (nextPage: AuthPage) => navigateTo(getAuthPath(role, nextPage))
 
@@ -22,7 +21,7 @@ const AuthScreen = ({ page }: { page: AuthPage }) => {
   const isAdmin = role === 'ADMIN'
 
   if (page === 'signup') {
-    return <StaffSignUpFlow onLogin={onLogin} />
+    return <StaffSignUpFlow onLogin={onLogin} isAdmin={isAdmin} />
   }
 
   if (page === 'password-reset') {
@@ -51,11 +50,9 @@ const App = () => {
   const pathname = useLocation().pathname.replace(/\/$/, '')
   const isCourseEdit = /^\/courses\/[^/]+\/edit$/.test(pathname)
 
-  const page = getAuthPage(pathname)
-  if (page) {
-    const path = getAuthPath(role, page)
-    if (pathname !== path) return <Navigate to={path} replace />
-    return <AuthScreen key={role} page={page} />
+  const authRoute = getAuthRoute(pathname)
+  if (authRoute) {
+    return <AuthScreen key={authRoute.role} {...authRoute} />
   }
 
   return (
