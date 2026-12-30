@@ -9,4 +9,6 @@ export interface ModalProps {
   onClose: () => void
   /** danger 는 확인 버튼을 빨간색으로 보여줍니다. */
   tone?: 'danger' | 'brand'
+  /** wide는 너비를 늘리고 버튼 위 여백을 줄입니다. */
+  size?: 'default' | 'wide'
 }

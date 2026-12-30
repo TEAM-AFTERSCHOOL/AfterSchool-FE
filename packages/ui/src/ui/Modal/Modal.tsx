@@ -6,6 +6,11 @@ const CONFIRM_TONE = {
   brand: 'bg-brand-base border-brand-base text-text-on-brand',
 }
 
+const MODAL_SIZE = {
+  default: { width: 'w-[520px]', actionSpacing: 'mt-[54px]' },
+  wide: { width: 'w-[560px]', actionSpacing: 'mt-[36px]' },
+}
+
 export const Modal = ({
   open,
   title,
@@ -15,10 +20,13 @@ export const Modal = ({
   onConfirm,
   onClose,
   tone = 'danger',
+  size = 'default',
 }: ModalProps) => {
   return (
     <ModalOverlay open={open} label={title} onClose={onClose}>
-      <div className="bg-surface-page flex w-[520px] flex-col items-center gap-[10px] rounded-[16px] p-[24px]">
+      <div
+        className={`bg-surface-page flex flex-col items-center gap-[10px] rounded-[16px] p-[24px] ${MODAL_SIZE[size].width}`}
+      >
         <button
           type="button"
           aria-label="닫기"
@@ -46,7 +54,7 @@ export const Modal = ({
           ) : null}
         </div>
 
-        <div className="mt-[54px] flex w-full items-center gap-[24px]">
+        <div className={`flex w-full items-center gap-[24px] ${MODAL_SIZE[size].actionSpacing}`}>
           <button
             type="button"
             onClick={onClose}
