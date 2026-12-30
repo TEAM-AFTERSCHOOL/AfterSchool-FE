@@ -7,6 +7,7 @@ import {
   validateSaveTime,
 } from '../lib/validatePeriod'
 import { formatPeriodRange } from '../lib/formatPeriod'
+import { getOpenStateAfterSave } from '../lib/getOpenStateAfterSave'
 import type { PeriodDateTime, PeriodDraft, PeriodMode, PeriodTab } from './period.types'
 import { usePeriodStatus } from './usePeriodStatus'
 import { useToastNotification } from '../../../shared/hooks/useToastNotification'
@@ -33,7 +34,16 @@ export const usePeriodSettings = () => {
   const { isExpired, isOpen, periodStatus, refreshNow } = usePeriodStatus({ tab, saved, opened })
   const savedPeriod = saved[tab]
   const draft = isOpen && savedPeriod ? { ...drafts[tab], start: savedPeriod.start } : drafts[tab]
-  const mode = modes[tab]
+  let mode = modes[tab]
+  if (
+    isOpen &&
+    mode === 'day' &&
+    draft.start.date &&
+    draft.end.date &&
+    draft.end.date !== draft.start.date
+  ) {
+    mode = 'range'
+  }
   const setMode = (nextMode: PeriodMode) => {
     setModes((before) => ({ ...before, [tab]: nextMode }))
   }
@@ -42,8 +52,8 @@ export const usePeriodSettings = () => {
   const endTime = dateTimeOf(draft.end)
   const complete = Number.isFinite(startTime) && Number.isFinite(endTime)
   const valid = complete && endTime > startTime
-  const isSameMinuteClosedPeriod =
-    isExpired && startTime === endTime && JSON.stringify(draft) === JSON.stringify(savedPeriod)
+  const isUnchangedExpired = isExpired && JSON.stringify(draft) === JSON.stringify(savedPeriod)
+  const isSameMinuteClosedPeriod = isUnchangedExpired && startTime === endTime
   const hasValidationError = complete && !valid && !isSameMinuteClosedPeriod
 
   const ensureEditable = () => {
@@ -73,11 +83,13 @@ export const usePeriodSettings = () => {
 
   const savePeriod = () => {
     if (!canUpdatePeriod(draft) || !validateDraftBeforeSave()) return
-    refreshNow()
+    const now = Date.now()
+    refreshNow(now)
     setSaved((before) => ({ ...before, [tab]: draft }))
-    if (savedPeriod && dateTimeOf(savedPeriod.end) <= Date.now()) {
-      setOpened((before) => ({ ...before, [tab]: false }))
-    }
+    setOpened((before) => ({
+      ...before,
+      [tab]: getOpenStateAfterSave(draft, savedPeriod, before[tab], now),
+    }))
     setFeedback(`${formatPeriodRange(draft, mode)}로 설정됐어요.`)
   }
 
@@ -89,8 +101,8 @@ export const usePeriodSettings = () => {
       return false
     }
     setDrafts((before) => ({ ...before, [tab]: next }))
-    if (isOpen && next.start.date && next.end.date) {
-      setMode(next.start.date === next.end.date ? 'day' : 'range')
+    if (isOpen && mode === 'day' && next.end.date && next.start.date !== next.end.date) {
+      setMode('range')
     }
     setFeedback('')
     return true
@@ -156,7 +168,7 @@ export const usePeriodSettings = () => {
       start: toPeriodDateTime(now),
       end,
     }
-    const nextMode = next.start.date === next.end.date ? 'day' : 'range'
+    const nextMode = mode === 'day' && next.start.date !== next.end.date ? 'range' : mode
     updateDraft(next, false)
     setActiveDate('start')
     setMode(nextMode)
@@ -189,7 +201,7 @@ export const usePeriodSettings = () => {
       setSaved((before) => ({ ...before, [tab]: next }))
       setOpened((before) => ({ ...before, [tab]: false }))
       refreshNow(now.getTime())
-      setMode(next.start.date === next.end.date ? 'day' : 'range')
+      setMode(mode)
       setMonth(new Date(now.getFullYear(), now.getMonth(), 1))
       setActiveDate('end')
       setFeedback(`${title} 기간이 종료됐어요.`)
@@ -244,7 +256,7 @@ export const usePeriodSettings = () => {
     },
     form: {
       isOpen,
-      isExpired,
+      isUnchangedExpired,
       mode,
       draft,
       hasValidationError,

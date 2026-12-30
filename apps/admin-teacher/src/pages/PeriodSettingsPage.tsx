@@ -23,7 +23,9 @@ export const PeriodSettingsPage = () => {
 
   let periodMessage: string
 
-  if (form.feedback) {
+  if (form.isUnchangedExpired) {
+    periodMessage = '종료된 기간이에요. 새 종료 일시를 설정해 주세요.'
+  } else if (form.feedback) {
     periodMessage = form.feedback
   } else if (form.hasValidationError) {
     periodMessage = '종료 일시는 시작 일시보다 늦게 설정해 주세요.'
@@ -31,8 +33,6 @@ export const PeriodSettingsPage = () => {
     periodMessage = '진행 중에는 종료 일시만 수정할 수 있어요.'
   } else if (form.valid) {
     periodMessage = `${formatPeriodRange(form.draft, form.mode)}로 설정돼요.`
-  } else if (form.isExpired) {
-    periodMessage = '종료된 기간이에요. 새 종료 일시를 설정해 주세요.'
   } else {
     periodMessage = '시작·종료 일시와 시간을 모두 선택해 주세요.'
   }
