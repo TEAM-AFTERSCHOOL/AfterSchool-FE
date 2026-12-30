@@ -63,6 +63,37 @@
   --color-button-tertiary-stroke: #98a2b3;
   --color-button-disabled-bg: #f2f4f7;
   --color-button-disabled-fg: #98a2b3;
+
+  --animate-toast-pop: toast-pop 450ms ease-out both, toast-fade-out 300ms ease-in-out 3s forwards;
+
+  @keyframes toast-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(5px);
+    }
+    80% {
+      transform: translateY(-2px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes toast-fade-out {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+  }
 }
 
 @layer base {
