@@ -27,5 +27,9 @@ export const PeriodStatusDescription = ({
     ? `현재는 ${periodStatus} 상태예요. ${description.saved}`
     : description.empty
 
-  return <p className="text-text-sub mt-[4px] text-[16px] leading-[165%]">{message}</p>
+  return (
+    <p role="status" className="text-text-sub mt-[4px] text-[16px] leading-[165%]">
+      {message}
+    </p>
+  )
 }
