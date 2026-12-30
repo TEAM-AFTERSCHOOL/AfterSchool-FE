@@ -3,7 +3,15 @@ import { Button } from '../Button/Button'
 import type { HeaderProps } from './Header.types'
 import { AdminMenu } from './AdminMenu'
 
-export const Header = ({ name, studentNumber, role, onLogoClick, adminDropdown }: HeaderProps) => {
+export const Header = ({
+  name,
+  studentNumber,
+  role,
+  onLogoClick,
+  adminDropdown,
+  activeAdminMenu,
+  onAdminMenuChange,
+}: HeaderProps) => {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const dropdownId = useId()
 
@@ -25,7 +33,9 @@ export const Header = ({ name, studentNumber, role, onLogoClick, adminDropdown }
               className="h-[24px] w-[116px]"
             />
           </button>
-          {role === 'ADMIN' ? <AdminMenu /> : null}
+          {role === 'ADMIN' ? (
+            <AdminMenu activeMenu={activeAdminMenu} onMenuChange={onAdminMenuChange} />
+          ) : null}
         </div>
         <div
           onBlur={(event) => {
