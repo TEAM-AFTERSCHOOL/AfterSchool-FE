@@ -130,6 +130,11 @@ export const usePeriodSettings = () => {
       updateDraft({ start: { ...draft.start, date }, end: { ...draft.end, date } })
       return
     }
+    if (!draft.start.date && !draft.end.date) {
+      const updated = updateDraft({ ...draft, end: { ...draft.end, date } })
+      if (updated) setActiveDate('start')
+      return
+    }
     const startDate = activeDate === 'start' ? date : draft.start.date
     const endDate = activeDate === 'end' ? date : draft.end.date
     const reversed = startDate && endDate && startDate > endDate
