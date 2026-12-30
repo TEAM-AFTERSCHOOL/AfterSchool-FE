@@ -1,4 +1,5 @@
 export * from './AuthCard/index.ts'
+export * from './Feedback/index.ts'
 export * from './Badge/index.ts'
 export * from './Block/index.ts'
 export * from './Button/index.ts'
