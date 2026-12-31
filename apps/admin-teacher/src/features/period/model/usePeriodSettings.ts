@@ -192,7 +192,14 @@ export const usePeriodSettings = () => {
   const selectMode = (nextMode: PeriodMode) => {
     if (!ensureEditable()) return
     if (nextMode === 'day') {
-      updateDraft({ ...draft, end: { ...draft.end, date: draft.start.date } }, false)
+      const date = draft.start.date || draft.end.date
+      updateDraft(
+        {
+          start: { ...draft.start, date },
+          end: { ...draft.end, date },
+        },
+        false,
+      )
     }
     setMode(nextMode)
   }
