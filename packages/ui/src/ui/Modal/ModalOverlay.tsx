@@ -24,6 +24,8 @@ const keepTabInside = (event: KeyboardEvent<HTMLDialogElement>) => {
 
   if (!first || !last) {
     event.preventDefault()
+    event.currentTarget.dataset.keyboardFocus = 'true'
+    event.currentTarget.focus()
     return
   }
 
@@ -50,6 +52,7 @@ export const ModalOverlay = ({ open, label, onClose, children }: ModalOverlayPro
 
     return () => {
       dialog.close()
+      delete dialog.dataset.keyboardFocus
       document.body.style.overflow = overflow
     }
   }, [open])
@@ -58,7 +61,10 @@ export const ModalOverlay = ({ open, label, onClose, children }: ModalOverlayPro
     <dialog
       ref={dialogRef}
       aria-label={label}
-      className="fixed inset-0 m-auto max-h-[calc(100%-48px)] max-w-[calc(100%-48px)] overflow-auto bg-transparent outline-none backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
+      className="fixed inset-0 m-auto max-h-[calc(100%-48px)] max-w-[calc(100%-48px)] overflow-auto bg-transparent outline-none data-[keyboard-focus=true]:outline-2 data-[keyboard-focus=true]:outline-offset-2 data-[keyboard-focus=true]:outline-brand-base backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
+      onPointerDown={(event) => {
+        delete event.currentTarget.dataset.keyboardFocus
+      }}
       onCancel={(event) => {
         event.preventDefault()
         onClose()
