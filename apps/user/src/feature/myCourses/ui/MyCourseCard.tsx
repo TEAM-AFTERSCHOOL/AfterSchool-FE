@@ -5,7 +5,7 @@ import type { Survey } from '../../survey/model/survey'
 
 /** 상세 카드와 달리 라벨이 값 위에 올라갑니다. */
 const Field = ({ label, value }: { label: string; value: string }) => (
-  <div className="bg-surface-muted flex flex-1 flex-col gap-[4px] rounded-[12px] px-[32px] py-[24px]">
+  <div className="bg-surface-muted flex min-w-0 flex-col gap-[4px] rounded-[12px] px-[32px] py-[24px]">
     <span className="text-text-body text-[14px] leading-[160%]">{label}</span>
     <span className="text-text-strong truncate text-[20px] leading-[140%] font-bold tracking-[-0.2px]">
       {value}
@@ -60,18 +60,14 @@ export const MyCourseCard = ({ course, survey, onDetail, onSurvey }: MyCourseCar
       </h3>
       <p className="text-text-sub text-[14px] leading-[160%]">{course.teacher}</p>
 
-      <div className="mt-[24px] flex flex-col gap-[24px]">
-        <div className="flex gap-[24px]">
-          <Field
-            label="수강료"
-            value={course.fee === 0 ? '무료' : `${course.fee.toLocaleString('ko-KR')} 원`}
-          />
-          <Field label="교재" value={course.textbook} />
-        </div>
-        <div className="flex gap-[24px]">
-          <Field label="인원" value={`${course.enrolled}명`} />
-          <Field label="대상 학년" value={course.grade} />
-        </div>
+      <div className="mt-[24px] grid grid-cols-2 gap-[24px]">
+        <Field
+          label="수강료"
+          value={course.fee === 0 ? '무료' : `${course.fee.toLocaleString('ko-KR')} 원`}
+        />
+        <Field label="교재" value={course.textbook} />
+        <Field label="인원" value={`${course.enrolled}명`} />
+        <Field label="대상 학년" value={course.grade} />
       </div>
 
       <div className="mt-[32px] flex items-center gap-[24px]">
