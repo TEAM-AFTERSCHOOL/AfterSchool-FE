@@ -10,7 +10,7 @@ interface RoleState {
 }
 
 const useRoleStore = create<RoleState>((set) => ({
-  role: 'TEACHER',
+  role: 'ADMIN',
   setRole: (role) => set({ role }),
 }))
 

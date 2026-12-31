@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { getAuthPath, getAuthRoute } from './feature/auth/model/authRoutes'
 import type { AuthPage, AuthRoute } from './feature/auth/model/authRoutes'
 import { AdminLoginPage } from './feature/auth/ui/AdminLoginPage'
@@ -12,6 +13,7 @@ import useRoleStore from './shared/store/roles'
 import { CourseEditPage } from './features/course/CourseEditPage'
 import { CourseRegistrationPage } from './features/course/CourseRegistrationPage'
 import { AdminHeaderDropDown } from './shared/ui/AdminHeaderDropDown'
+import { PeriodSettingsPage } from './pages/PeriodSettingsPage'
 
 const AuthScreen = ({ page, role }: AuthRoute) => {
   const navigateTo = useNavigate()
@@ -45,6 +47,7 @@ const AuthScreen = ({ page, role }: AuthRoute) => {
 const courseRegistrationPath = '/courses/new'
 
 const App = () => {
+  const [activeAdminMenu, setActiveAdminMenu] = useState('강좌 관리')
   const role = useRoleStore((state) => state.role)
   const navigate = useNavigate()
   const pathname = useLocation().pathname.replace(/\/$/, '')
@@ -60,11 +63,18 @@ const App = () => {
       header={{
         role,
         name: '이태연',
-        onLogoClick: () => navigate('/'),
+        onLogoClick: () => {
+          setActiveAdminMenu('강좌 관리')
+          navigate('/')
+        },
         adminDropdown: <AdminHeaderDropDown />,
+        activeAdminMenu,
+        onAdminMenuChange: setActiveAdminMenu,
       }}
     >
-      {pathname === courseRegistrationPath ? (
+      {role === 'ADMIN' && activeAdminMenu === '수강 신청 기간 설정' ? (
+        <PeriodSettingsPage />
+      ) : pathname === courseRegistrationPath ? (
         <CourseRegistrationPage />
       ) : isCourseEdit ? (
         <CourseEditPage key={pathname} />
