@@ -58,7 +58,7 @@ export const ModalOverlay = ({ open, label, onClose, children }: ModalOverlayPro
     <dialog
       ref={dialogRef}
       aria-label={label}
-      className="fixed inset-0 m-auto max-h-[calc(100%-48px)] max-w-[calc(100%-48px)] overflow-auto bg-transparent backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
+      className="fixed inset-0 m-auto max-h-[calc(100%-48px)] max-w-[calc(100%-48px)] overflow-auto bg-transparent outline-none backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
       onCancel={(event) => {
         event.preventDefault()
         onClose()
